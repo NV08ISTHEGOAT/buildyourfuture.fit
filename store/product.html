@@ -161,10 +161,10 @@
         var b = document.createElement("button");
         b.type = "button"; b.className = "size" + (s === size ? " sel" : "") + (s === rec ? " rec" : "");
         b.setAttribute("role", "radio"); b.setAttribute("aria-checked", s === size ? "true" : "false");
-        b.innerHTML = '<span class="letter">' + s + "</span>" +
+        b.innerHTML = '<span class="letter">' + s + (s === rec ? '<span class="tagrec">YOU</span>' : "") + "</span>" +
           '<span class="st"><i>Height</i>' + st.height + "<small>" + st.heightFt + "</small></span>" +
           '<span class="st"><i>Weight</i>' + st.weight + "<small>" + st.weightLb + "</small></span>" +
-          '<span class="st"><i>' + st.aroundName + (s === rec ? '<span class="tagrec">YOUR SIZE</span>' : "") + "</i>" + st.around + "<small>" + st.aroundIn + "</small></span>";
+          '<span class="st"><i>' + st.aroundName + "</i>" + st.around + "<small>" + st.aroundIn + "</small></span>";
         b.onclick = function () { pick(s); };
         box.appendChild(b);
       });
