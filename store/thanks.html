@@ -59,6 +59,7 @@
     <div class="wrap">© 2026 Build Your Future™ · <a href="../shipping-returns.html">Shipping &amp; returns</a> · <a href="mailto:BuildYourFuture@exvale.club">BuildYourFuture@exvale.club</a></div>
   </footer>
 
+  <script src="shop.js"></script>
   <script>
   (function () {
     var API = "https://cyan-otter-83814.zap.cloud:8443";
@@ -73,14 +74,18 @@
     function done(o) {
       var rows = "";
       if (o.order) rows += "<tr><td>Order number</td><td><b>" + esc(o.order) + "</b></td></tr>";
-      rows += "<tr><td>Item</td><td>" + esc(o.product) + " · size " + esc(o.size) + (o.qty > 1 ? " · " + o.qty + " pieces" : "") + "</td></tr>";
+      var items = o.items && o.items.length ? o.items : [{ name: o.product, size: o.size, qty: o.qty }];
+      items.forEach(function (it, i) {
+        rows += "<tr><td>" + (i ? "" : items.length > 1 ? "Items" : "Item") + "</td><td>" + esc(it.name) + " · size " + esc(it.size) + (it.qty > 1 ? " · " + it.qty + " pieces" : "") + "</td></tr>";
+      });
+      if (window.Shop) window.Shop.clear();      // paid: empty the basket
       rows += "<tr><td>Paid</td><td>" + euro(o.total) + " (incl. shipping)</td></tr>";
       if (o.email) rows += "<tr><td>Confirmation sent to</td><td>" + esc(o.email) + "</td></tr>";
       show((o.test ? '<p class="test" style="display:block">TEST ORDER: nothing was charged and nothing will be shipped.</p>' : "") +
         '<div class="icon ok">✓</div><h1>Thanks, your order is in!</h1>' +
         "<p>You're building your future, brick by brick. Here's what happens now:</p>" +
         "<table>" + rows + "</table>" +
-        '<div class="next"><ul><li>Your piece is printed for you in 2 – 5 working days.</li>' +
+        '<div class="next"><ul><li>Your order is printed for you in 2 – 5 working days.</li>' +
         "<li>Then it ships from Europe, usually in 4 – 7 days.</li>" +
         "<li>You'll get the tracking link by email as soon as it ships.</li></ul></div>" +
         '<p style="margin-top:14px;font-size:14px;color:var(--muted)">No email? Check your spam folder, or mail <a href="mailto:BuildYourFuture@exvale.club">BuildYourFuture@exvale.club</a>' +

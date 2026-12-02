@@ -33,7 +33,7 @@
     .nav a { font-size: 17px; color: var(--muted); padding: 11px 16px; border-radius: 12px; transition: color .15s, background .15s; }
     .nav a:hover, .nav a.on { color: var(--text); background: var(--card); }
     .cta-mini { color: #fff !important; background: var(--grad); font-weight: 700; padding: 12px 20px !important; }
-    @media (max-width: 640px) { .nav a:not(.cta-mini):not(.on) { display: none; } .topbar .wrap { height: 66px; } .brand img { width: 40px; height: 40px; } .brand b { font-size: 17px; } .brand small { font-size: 13px; } }
+    @media (max-width: 640px) { .nav a:not(.cta-mini):not(.on):not(.basket-link) { display: none; } .nav .cta-mini { display: none; } .topbar .wrap { height: 66px; } .brand img { width: 40px; height: 40px; } .brand b { font-size: 17px; } .brand small { font-size: 13px; } }
 
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 22px; border-radius: 14px; font-weight: 700; font-size: 16px; border: 1px solid transparent; }
     .btn-primary { background: var(--grad); color: #fff; }
@@ -78,6 +78,13 @@
     .buy { margin-top: auto; height: 50px; border-radius: 12px; border: 1px dashed #3a4152; background: transparent; color: var(--muted); font: inherit; font-weight: 800; font-size: 16px; cursor: not-allowed; }
     .buy.live { border: 0; background: var(--grad); color: #fff; cursor: pointer; }
     .buy.live:disabled { opacity: .7; cursor: wait; }
+    a.buy { display: flex; align-items: center; justify-content: center; }
+    .product a.img { display: block; }
+    .product h3 a:hover { color: var(--accent); }
+    .product:hover { border-color: #3a4152; }
+    .basket-link { display: inline-flex !important; align-items: center; gap: 8px; color: var(--text) !important; border: 1px solid var(--line); background: var(--card); }
+    .basket-link svg { width: 20px; height: 20px; }
+    .count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--grad); color: #fff; font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
     .msg { min-height: 20px; font-size: 13.5px; color: var(--muted); }
     .msg.err { color: #FF8A8A; }
     .testnote { display: none; margin-bottom: 18px; border: 1px solid #6b5a1e; background: #2a2412; color: #F5D77A; border-radius: 12px; padding: 10px 14px; font-size: 14px; }
@@ -118,6 +125,10 @@
         <a href="index.html#features">Features</a>
         <a href="store.html" class="on">Store</a>
         <a href="index.html#download" class="cta-mini">Get the app</a>
+        <a href="store/basket.html" class="basket-link" aria-label="Basket">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+          <span class="count" data-basket-count style="display:none">0</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -151,51 +162,51 @@
       <div class="wrap">
         <p class="label">The collection</p>
         <h2>Six pieces. All black. Built to last.</h2>
-        <p class="intro">Every piece is printed when you order it, so nothing goes to waste. Pick your size, press Buy and pay on a secure payment page. Photos are concept images.</p>
+        <p class="intro">Every piece is printed when you order it, so nothing goes to waste. Tap a piece to see it from every side, find your size, add it to your basket and pay for everything at once.</p>
         <p class="testnote" id="testNote">TEST MODE: payments are fake. Pay with Stripe's test card 4242 4242 4242 4242, any future date, any CVC. Nothing is printed or shipped.</p>
         <div class="grid">
-          <div class="product" id="p-oversized-hoodie" data-id="oversized-hoodie"><div class="img"><img src="store/oversized-hoodie.jpg" alt="Oversized hoodie"></div><div class="body">
-            <span class="fit">Relaxed fit · heavyweight</span><h3>Oversized Hoodie</h3>
+          <div class="product" id="p-oversized-hoodie" data-id="oversized-hoodie"><a class="img" href="store/product.html?p=oversized-hoodie"><img src="store/oversized-hoodie.jpg" alt="Oversized hoodie"></a><div class="body">
+            <span class="fit">Relaxed fit · heavyweight</span><h3><a href="store/product.html?p=oversized-hoodie">Oversized Hoodie</a></h3>
             <p class="spec">100% organic combed ring-spun cotton, heavy 350 g/m². Roomy relaxed fit, kangaroo pocket, 2×2 ribbed cuffs and hem. Logo on the chest.</p>
             <div class="price"><span data-price>€45</span><small>+ €6 shipping</small></div>
-            <div class="sizes" role="group" aria-label="Size"><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button></div>
-            <button class="buy" type="button" disabled>Coming soon</button>
-            <p class="msg" aria-live="polite"></p></div></div>
-          <div class="product" id="p-hoodie" data-id="hoodie"><div class="img"><img src="store/regular-hoodie.jpg" alt="Regular hoodie"></div><div class="body">
-            <span class="fit">Regular fit</span><h3>Hoodie</h3>
+            <div class="sizes" aria-label="Sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+            <a class="buy live" href="store/product.html?p=oversized-hoodie">Choose your size</a>
+            </div></div>
+          <div class="product" id="p-hoodie" data-id="hoodie"><a class="img" href="store/product.html?p=hoodie"><img src="store/regular-hoodie.jpg" alt="Regular hoodie"></a><div class="body">
+            <span class="fit">Regular fit</span><h3><a href="store/product.html?p=hoodie">Hoodie</a></h3>
             <p class="spec">288 g/m² fleece with a soft 100% cotton face. 3-panel hood, flat drawstrings, front pouch pocket. Logo on the chest.</p>
             <div class="price"><span data-price>€35</span><small>+ €6 shipping</small></div>
-            <div class="sizes" role="group" aria-label="Size"><button type="button" aria-pressed="false">XS</button><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button></div>
-            <button class="buy" type="button" disabled>Coming soon</button>
-            <p class="msg" aria-live="polite"></p></div></div>
-          <div class="product" id="p-heavyweight-tee" data-id="heavyweight-tee"><div class="img"><img src="store/oversized-tee.jpg" alt="Oversized heavyweight tee"></div><div class="body">
-            <span class="fit">Oversized · heavyweight</span><h3>Heavyweight Tee</h3>
+            <div class="sizes" aria-label="Sizes"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+            <a class="buy live" href="store/product.html?p=hoodie">Choose your size</a>
+            </div></div>
+          <div class="product" id="p-heavyweight-tee" data-id="heavyweight-tee"><a class="img" href="store/product.html?p=heavyweight-tee"><img src="store/oversized-tee.jpg" alt="Oversized heavyweight tee"></a><div class="body">
+            <span class="fit">Oversized · heavyweight</span><h3><a href="store/product.html?p=heavyweight-tee">Heavyweight Tee</a></h3>
             <p class="spec">100% cotton, 240 g/m². Garment-dyed faded black, pre-shrunk. Boxy fit, dropped shoulders, wide neck rib.</p>
             <div class="price"><span data-price>€30</span><small>+ €6 shipping</small></div>
-            <div class="sizes" role="group" aria-label="Size"><button type="button" aria-pressed="false">XS</button><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button></div>
-            <button class="buy" type="button" disabled>Coming soon</button>
-            <p class="msg" aria-live="polite"></p></div></div>
-          <div class="product" id="p-tee" data-id="tee"><div class="img"><img src="store/regular-tee.jpg" alt="Regular tee"></div><div class="body">
-            <span class="fit">Regular fit</span><h3>Tee</h3>
+            <div class="sizes" aria-label="Sizes"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+            <a class="buy live" href="store/product.html?p=heavyweight-tee">Choose your size</a>
+            </div></div>
+          <div class="product" id="p-tee" data-id="tee"><a class="img" href="store/product.html?p=tee"><img src="store/regular-tee.jpg" alt="Regular tee"></a><div class="body">
+            <span class="fit">Regular fit</span><h3><a href="store/product.html?p=tee">Tee</a></h3>
             <p class="spec">100% organic ring-spun cotton, 180 g/m² (GOTS certified). Soft, light, your everyday tee.</p>
             <div class="price"><span data-price>€20</span><small>+ €6 shipping</small></div>
-            <div class="sizes" role="group" aria-label="Size"><button type="button" aria-pressed="false">XS</button><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button></div>
-            <button class="buy" type="button" disabled>Coming soon</button>
-            <p class="msg" aria-live="polite"></p></div></div>
-          <div class="product" id="p-compression-tee" data-id="compression-tee"><div class="img"><img src="store/compression-tee.jpg" alt="Compression tee"></div><div class="body">
-            <span class="fit">Compression fit</span><h3>Compression Tee</h3>
+            <div class="sizes" aria-label="Sizes"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+            <a class="buy live" href="store/product.html?p=tee">Choose your size</a>
+            </div></div>
+          <div class="product" id="p-compression-tee" data-id="compression-tee"><a class="img" href="store/product.html?p=compression-tee"><img src="store/compression-tee.jpg" alt="Compression tee"></a><div class="body">
+            <span class="fit">Compression fit</span><h3><a href="store/product.html?p=compression-tee">Compression Tee</a></h3>
             <p class="spec">88% recycled polyester, 12% elastane, 230 g/m². Stretchy, sweat-wicking, UPF 50+. Short sleeves.</p>
             <div class="price"><span data-price>€45</span><small>+ €6 shipping</small></div>
-            <div class="sizes" role="group" aria-label="Size"><button type="button" aria-pressed="false">XS</button><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button></div>
-            <button class="buy" type="button" disabled>Coming soon</button>
-            <p class="msg" aria-live="polite"></p></div></div>
-          <div class="product" id="p-baggy-sweatpants" data-id="baggy-sweatpants"><div class="img"><img src="store/baggy-sweatpants.jpg" alt="Baggy gym sweatpants"></div><div class="body">
-            <span class="fit">Baggy · gym</span><h3>Baggy Gym Sweatpants</h3>
+            <div class="sizes" aria-label="Sizes"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+            <a class="buy live" href="store/product.html?p=compression-tee">Choose your size</a>
+            </div></div>
+          <div class="product" id="p-baggy-sweatpants" data-id="baggy-sweatpants"><a class="img" href="store/product.html?p=baggy-sweatpants"><img src="store/baggy-sweatpants.jpg" alt="Baggy gym sweatpants"></a><div class="body">
+            <span class="fit">Baggy · gym</span><h3><a href="store/product.html?p=baggy-sweatpants">Baggy Gym Sweatpants</a></h3>
             <p class="spec">Heavy 308 g/m² stretch fabric. Wide leg, relaxed fit, elastic waist with drawstring, side pockets. Logo on the thigh.</p>
             <div class="price"><span data-price>€55</span><small>+ €6 shipping</small></div>
-            <div class="sizes" role="group" aria-label="Size"><button type="button" aria-pressed="false">XS</button><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button></div>
-            <button class="buy" type="button" disabled>Coming soon</button>
-            <p class="msg" aria-live="polite"></p></div></div>
+            <div class="sizes" aria-label="Sizes"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+            <a class="buy live" href="store/product.html?p=baggy-sweatpants">Choose your size</a>
+            </div></div>
         </div>
       </div>
     </section>
@@ -234,7 +245,7 @@
         <p class="label">Good to know</p>
         <h2>Questions.</h2>
         <div class="faq" style="margin-top:20px">
-          <div class="q"><b>When can I order?</b><span>As soon as the Buy buttons are on, Drop 001 is live. Until then they say "Coming soon". Follow the app for the launch.</span></div>
+          <div class="q"><b>How do I order?</b><span>Tap a piece, use "Find my size" (height and weight, in cm/kg or feet/lb), add it to your basket and pay for everything at once on a secure payment page.</span></div>
           <div class="q"><b>Shipping</b><span>+€6 shipping per piece to the EU and the UK. Every piece is made for you in 2 – 5 working days, then delivery takes about 4 – 7 days. You get the tracking link by email.</span></div>
           <div class="q"><b>How can I pay?</b><span>Card, PayPal, iDEAL, Apple Pay and Google Pay, on a secure Stripe payment page. We never see your card details.</span></div>
           <div class="q"><b>Wrong size or changed your mind?</b><span>Return it within 14 days after delivery. Unworn and unwashed, you pay the return shipping, we refund the rest. <a href="shipping-returns.html" style="color:var(--accent)">Shipping &amp; returns</a></span></div>
@@ -251,75 +262,22 @@
       <span><a href="index.html">Home</a> · <a href="shipping-returns.html">Shipping &amp; returns</a> · <a href="eula.html">EULA &amp; Terms</a> · <a href="privacy.html">Privacy</a></span>
     </div>
   </footer>
+  <script src="store/shop.js"></script>
   <script>
-  // Drop 001 checkout. The Buy buttons only switch on when the shop server says the store is open.
+  // Live prices and sizes from the shop server; the basket lives in store/shop.js.
   (function () {
-    var API = "https://cyan-otter-83814.zap.cloud:8443";
-    var open = false;
-    var cards = [].slice.call(document.querySelectorAll(".product[data-id]"));
-
-    function euro(c) { return "€" + (c % 100 ? (c / 100).toFixed(2) : String(c / 100)); }
-    function chosen(card) { var b = card.querySelector(".sizes button.sel"); return b ? b.textContent : ""; }
-    function label(card) {
-      var buy = card.querySelector(".buy");
-      if (!open) return;
-      var size = chosen(card);
-      buy.textContent = size ? "Buy · size " + size + " · " + card.dataset.priceText : "Choose your size";
-    }
-
-    cards.forEach(function (card) {
-      var buttons = [].slice.call(card.querySelectorAll(".sizes button"));
-      buttons.forEach(function (b) {
-        b.addEventListener("click", function () {
-          buttons.forEach(function (x) { x.classList.remove("sel"); x.setAttribute("aria-pressed", "false"); });
-          b.classList.add("sel"); b.setAttribute("aria-pressed", "true");
-          card.querySelector(".msg").textContent = ""; card.querySelector(".msg").classList.remove("err");
-          label(card);
-        });
-      });
-      card.dataset.priceText = card.querySelector("[data-price]").textContent;
-      card.querySelector(".buy").addEventListener("click", function () {
-        var buy = this, msg = card.querySelector(".msg"), size = chosen(card);
-        if (!open) return;
-        if (!size) { msg.textContent = "Pick your size first."; msg.classList.add("err"); return; }
-        buy.disabled = true; buy.textContent = "Opening the payment page…";
-        msg.textContent = ""; msg.classList.remove("err");
-        fetch(API + "/v1/shop/checkout", {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ product: card.dataset.id, size: size, qty: 1 })
-        }).then(function (r) {
-          return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
-        }).then(function (res) {
-          if (res.ok && res.j.url) { window.location.href = res.j.url; return; }
-          throw new Error(res.j.detail || "Something went wrong. Try again in a minute.");
-        }).catch(function (e) {
-          buy.disabled = false; label(card);
-          msg.textContent = (e && e.message && e.message.indexOf("fetch") === -1) ? e.message : "No connection to the store. Try again in a minute.";
-          msg.classList.add("err");
-        });
-      });
-    });
-
-    fetch(API + "/v1/shop/status").then(function (r) { return r.json(); }).then(function (s) {
-      var info = {};
-      (s.products || []).forEach(function (p) { info[p.id] = p; });
-      cards.forEach(function (card) {
-        var p = info[card.dataset.id];
+    var S = window.Shop;
+    S.status().then(function (s) {
+      [].forEach.call(document.querySelectorAll(".product[data-id]"), function (card) {
+        var p = S.PRODUCTS[card.dataset.id];
         if (!p) return;
-        card.dataset.priceText = euro(p.price);
-        card.querySelector("[data-price]").textContent = euro(p.price);
-        card.querySelectorAll(".sizes button").forEach(function (b) { b.disabled = p.sizes.indexOf(b.textContent) === -1; });
+        card.querySelector("[data-price]").textContent = S.euro(p.price);
+        [].forEach.call(card.querySelectorAll(".sizes span"), function (x) { x.style.opacity = p.sizes.indexOf(x.textContent) === -1 ? ".35" : ""; });
+        if (!s.open) card.querySelector(".buy").textContent = "View · coming soon";
       });
-      if (!s.open) return;
-      open = true;
-      document.getElementById("dropBadge").textContent = "DROP 001 · OUT NOW";
-      if (s.test) document.getElementById("testNote").style.display = "block";
-      cards.forEach(function (card) {
-        var buy = card.querySelector(".buy");
-        if (!info[card.dataset.id]) return;
-        buy.disabled = false; buy.classList.add("live"); label(card);
-      });
-    }).catch(function () { /* store server not reachable: keep "Coming soon" */ });
+      if (s.open) document.getElementById("dropBadge").textContent = "DROP 001 · OUT NOW";
+      if (s.open && s.test) document.getElementById("testNote").style.display = "block";
+    }).catch(function () { /* store server not reachable: the cards still open the product pages */ });
   })();
   </script>
 </body>

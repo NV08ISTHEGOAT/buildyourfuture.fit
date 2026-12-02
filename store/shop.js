@@ -1,0 +1,197 @@
+/* Exvale Club store: the products, the size chart, the basket (kept in this browser) and the shop server.
+   Used by store.html, store/product.html, store/basket.html and store/thanks.html.
+   © 2026 Build Your Future. All rights reserved. */
+(function () {
+  var API = "https://cyan-otter-83814.zap.cloud:8443";
+  var KEY = "exvale-basket-v1";
+  var MAX_PIECES = 10, MAX_EACH = 5, SHIPPING = 600;
+  var BASE = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*$/, "");   // .../store/
+
+  // Body measurements per size (inches / pounds), the same numbers as the size guide pictures.
+  var CHART = {
+    XS: { h: [61, 65], w: [99, 126], chest: [33, 35], waist: [26, 28] },
+    S:  { h: [64, 68], w: [120, 145], chest: [35, 38], waist: [28, 30] },
+    M:  { h: [67, 71], w: [140, 170], chest: [38, 41], waist: [30, 33] },
+    L:  { h: [70, 73], w: [165, 195], chest: [41, 44], waist: [33, 36] },
+    XL: { h: [72, 76], w: [190, 225], chest: [44, 48], waist: [36, 40] }
+  };
+
+  var VIEWS = ["On a person · front", "On a person · back", "Front", "Back", "Left side", "Right side"];   // products/<id>/1.jpg, 2.jpg...
+
+  var PRODUCTS = {
+    "oversized-hoodie": {
+      name: "Oversized Hoodie", price: 4500, kind: "top", fit: "Relaxed fit · heavyweight", sizes: ["S", "M", "L", "XL"],
+      cover: "oversized-hoodie.jpg", views: VIEWS,
+      spec: "100% organic combed ring-spun cotton, heavy 350 g/m². Roomy relaxed fit, kangaroo pocket, 2×2 ribbed cuffs and hem. Logo on the chest.",
+      tip: "Roomy on purpose: your normal size already fits loose. Want the extra-baggy look? Take one size up.",
+      lean: 0
+    },
+    "hoodie": {
+      name: "Hoodie", price: 3500, kind: "top", fit: "Regular fit", sizes: ["XS", "S", "M", "L", "XL"],
+      cover: "regular-hoodie.jpg", views: VIEWS,
+      spec: "288 g/m² fleece with a soft 100% cotton face. 3-panel hood, flat drawstrings, front pouch pocket. Logo on the chest.",
+      tip: "A bit closer to the body. Between two sizes? Take the bigger one.",
+      lean: 1
+    },
+    "heavyweight-tee": {
+      name: "Heavyweight Tee", price: 3000, kind: "top", fit: "Oversized · heavyweight", sizes: ["XS", "S", "M", "L", "XL"],
+      cover: "oversized-tee.jpg", views: VIEWS,
+      spec: "100% cotton, 240 g/m². Garment-dyed faded black, pre-shrunk. Boxy fit, dropped shoulders, wide neck rib.",
+      tip: "Boxy and oversized: take your normal size.",
+      lean: 0
+    },
+    "tee": {
+      name: "Tee", price: 2000, kind: "top", fit: "Regular fit", sizes: ["XS", "S", "M", "L", "XL"],
+      cover: "regular-tee.jpg", views: VIEWS,
+      spec: "100% organic ring-spun cotton, 180 g/m² (GOTS certified). Soft, light, your everyday tee.",
+      tip: "Regular fit. Between two sizes? Take the bigger one.",
+      lean: 1
+    },
+    "compression-tee": {
+      name: "Compression Tee", price: 4500, kind: "top", fit: "Compression fit", sizes: ["XS", "S", "M", "L", "XL"],
+      cover: "compression-tee.jpg", views: VIEWS.slice(0, 4),
+      spec: "88% recycled polyester, 12% elastane, 230 g/m². Stretchy, sweat-wicking, UPF 50+. Short sleeves.",
+      tip: "Tight like a second skin. Between two sizes or very muscular? Size up.",
+      lean: 1
+    },
+    "baggy-sweatpants": {
+      name: "Baggy Gym Sweatpants", price: 5500, kind: "pants", fit: "Baggy · gym", sizes: ["XS", "S", "M", "L", "XL"],
+      cover: "baggy-sweatpants.jpg", views: ["On a person", "Front", "Back"],
+      spec: "Heavy 308 g/m² stretch fabric (95% recycled polyester, 5% elastane). Wide leg, relaxed fit, elastic waist with drawstring, side pockets. Logo on the thigh.",
+      tip: "Elastic waist with a drawstring. Between two sizes? Take the smaller one and loosen the string. Even baggier? One size up.",
+      lean: 0
+    }
+  };
+
+  // ---------------------------------------------------------------- helpers
+  function euro(c) { return "€" + (c % 100 ? (c / 100).toFixed(2) : String(c / 100)); }
+  function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+  function cm(inches) { return Math.round(inches * 2.54); }
+  function kg(lb) { return Math.round(lb * 0.4536); }
+  function ft(inches) { return Math.floor(inches / 12) + "'" + (inches % 12) + '"'; }
+
+  // "170–180 cm · 5'7"–5'11"" etc.
+  function stats(size, kind) {
+    var c = CHART[size];
+    var around = kind === "pants" ? c.waist : c.chest;
+    return {
+      height: cm(c.h[0]) + "–" + cm(c.h[1]) + " cm", heightFt: ft(c.h[0]) + "–" + ft(c.h[1]),
+      weight: kg(c.w[0]) + "–" + kg(c.w[1]) + " kg", weightLb: c.w[0] + "–" + c.w[1] + " lb",
+      aroundName: kind === "pants" ? "Waist" : "Chest",
+      around: cm(around[0]) + "–" + cm(around[1]) + " cm", aroundIn: around[0] + "–" + around[1] + " in"
+    };
+  }
+
+  /* Best size for a body (height in inches, weight in lb). Height decides the length, weight the width:
+     find the size for each (closest middle of the range), then take the bigger one so it is never too short
+     or too tight. Almost a tie (0.15) between two neighbours: lean 1 = the bigger one, 0 = the smaller one.
+     Returns { size, why } or null. */
+  function nearest(p, value, key) {
+    var d = p.sizes.map(function (s) {
+      var r = CHART[s][key];
+      return Math.abs(value - (r[0] + r[1]) / 2) / ((r[1] - r[0]) / 2);
+    });
+    var i = d.indexOf(Math.min.apply(null, d)), j = p.lean ? i + 1 : i - 1;
+    return j >= 0 && j < d.length && d[j] - d[i] < 0.15 ? j : i;
+  }
+  function findSize(id, hIn, wLb) {
+    var p = PRODUCTS[id];
+    if (!p || !(hIn > 48 && hIn < 90) || !(wLb > 66 && wLb < 450)) return null;
+    var hi = nearest(p, hIn, "h"), wi = nearest(p, wLb, "w"), i = Math.max(hi, wi);
+    var size = p.sizes[i], c = CHART[size], last = p.sizes.length - 1, why;
+    if (hi === wi) why = "Your height and weight both point to " + size + ".";
+    else if (hi > wi) why = "Your height points to " + size + " and your weight to " + p.sizes[wi] + ": we picked " + size + " so it's long enough. It will fit a bit loose.";
+    else why = "Your weight points to " + size + " and your height to " + p.sizes[hi] + ": we picked " + size + " so it isn't tight. It may be a bit long.";
+    if (i === last && (wLb > c.w[1] + 10 || hIn > c.h[1] + 1)) why += " " + size + " is our biggest size, so it may fit snug.";
+    if (i === 0 && wLb < c.w[0] - 10 && hIn < c.h[0] - 1) why += " " + size + " is our smallest size, so it may fit loose.";
+    return { size: size, why: why };
+  }
+
+  // ---------------------------------------------------------------- basket (localStorage)
+  function load() {
+    try {
+      var b = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(b) ? b.filter(function (l) {
+        return l && PRODUCTS[l.id] && PRODUCTS[l.id].sizes.indexOf(l.size) !== -1 && l.qty >= 1;
+      }).map(function (l) { return { id: l.id, size: l.size, qty: Math.min(MAX_EACH, Math.floor(l.qty)) }; }) : [];
+    } catch (e) { return []; }
+  }
+  function save(b) {
+    try { localStorage.setItem(KEY, JSON.stringify(b)); } catch (e) { /* private mode: basket lives for this page only */ }
+    badge();
+  }
+  function pieces(b) { return (b || load()).reduce(function (n, l) { return n + l.qty; }, 0); }
+
+  // Add qty of one product+size. Returns "" or a message why not (limits match the shop server).
+  function add(id, size, qty) {
+    var b = load(), line = null;
+    b.forEach(function (l) { if (l.id === id && l.size === size) line = l; });
+    var have = line ? line.qty : 0;
+    if (have + qty > MAX_EACH) return "Max " + MAX_EACH + " of the same size per order.";
+    if (pieces(b) + qty > MAX_PIECES) return "Max " + MAX_PIECES + " pieces per order.";
+    if (line) line.qty += qty; else b.push({ id: id, size: size, qty: qty });
+    save(b);
+    return "";
+  }
+  function setQty(i, qty) {
+    var b = load();
+    if (!b[i]) return "";
+    var others = pieces(b) - b[i].qty;
+    if (qty > MAX_EACH) return "Max " + MAX_EACH + " of the same size per order.";
+    if (others + qty > MAX_PIECES) return "Max " + MAX_PIECES + " pieces per order.";
+    if (qty < 1) b.splice(i, 1); else b[i].qty = qty;
+    save(b);
+    return "";
+  }
+  function clear() { save([]); }
+
+  function badge() {
+    var n = pieces();
+    [].forEach.call(document.querySelectorAll("[data-basket-count]"), function (el) {
+      el.textContent = n; el.style.display = n ? "" : "none";
+    });
+  }
+
+  // ---------------------------------------------------------------- shop server
+  function call(path, body) {
+    return fetch(API + path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {})
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok) throw new Error(j.detail || "Something went wrong. Try again in a minute.");
+          return j;
+        });
+      }, function () { throw new Error("No connection to the store. Try again in a minute."); });
+  }
+  var statusPromise = null;
+  function status() {
+    if (!statusPromise) statusPromise = call("/v1/shop/status").then(function (s) {
+      (s.products || []).forEach(function (p) {          // the server's prices and sizes win
+        if (PRODUCTS[p.id]) { PRODUCTS[p.id].price = p.price; PRODUCTS[p.id].sizes = p.sizes; }
+      });
+      if (s.shipping) SHIPPING = s.shipping;
+      return s;
+    });
+    return statusPromise;
+  }
+  function checkout() {
+    var b = load();
+    return call("/v1/shop/checkout", { items: b.map(function (l) { return { product: l.id, size: l.size, qty: l.qty }; }) });
+  }
+
+  function photos(id) {
+    var p = PRODUCTS[id], out = [];
+    p.views.forEach(function (label, i) { out.push({ src: BASE + "products/" + id + "/" + (i + 1) + ".jpg", label: label }); });
+    out.push({ src: BASE + p.cover, label: "Concept photo" });
+    return out;
+  }
+
+  window.Shop = {
+    API: API, PRODUCTS: PRODUCTS, CHART: CHART, MAX_PIECES: MAX_PIECES, MAX_EACH: MAX_EACH,
+    shipping: function () { return SHIPPING; },
+    euro: euro, esc: esc, stats: stats, findSize: findSize, photos: photos, cover: function (id) { return BASE + PRODUCTS[id].cover; },
+    load: load, add: add, setQty: setQty, clear: clear, pieces: pieces, badge: badge,
+    status: status, checkout: checkout
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", badge); else badge();
+  window.addEventListener("storage", function (e) { if (e.key === KEY) badge(); });
+})();
