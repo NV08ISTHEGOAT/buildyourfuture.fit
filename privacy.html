@@ -44,7 +44,7 @@
   <main>
     <div class="wrap">
       <h1>Privacy &amp; Apple ID policy</h1>
-      <p class="updated">Last updated: 27 November 2026 · applies to the Build Your Future iPhone app, the Build Your Future Installer for Windows, exvale.club and the Build Your Future store.</p>
+      <p class="updated">Last updated: 6 December 2026 · applies to the Build Your Future iPhone app, the Build Your Future Installer for Windows, exvale.club and the Build Your Future store.</p>
 
       <div class="summary">
         <p style="color:var(--text);font-weight:700;margin-bottom:6px">In short</p>
@@ -54,6 +54,7 @@
           <li><b>Your login is saved only on your own PC</b>, and you can delete it at any time.</li>
           <li><b>The installer only signs and installs Build Your Future</b> on your own iPhone.</li>
           <li><b>Your data in the app stays on your iPhone.</b> No ads, no trackers, no selling of data.</li>
+          <li><b>The leaderboard shows only what you choose:</b> your name, an optional picture and "about me", and your numbers (streak, problems, quests). Never your problems or proofs. You can hide yourself or delete it at any time.</li>
         </ul>
       </div>
 
@@ -86,6 +87,17 @@
         <li><b>AI Coach.</b> When you chat with Coach without your own API key, your message, the last few messages of the chat and a short summary of what the app knows (today's problem, streak, nutrition targets, what you logged today, your goals) go over an encrypted connection to our own server, where our own AI writes the reply. Nothing is sent to any other company. The chat is kept only in the server's memory, for at most an hour, and never saved; your chat history, and any chats you save, stay on your iPhone. Read aloud uses your iPhone's own voices, so nothing is sent for that. If you add your own Anthropic API key, Coach sends this to Anthropic (Claude) instead.</li>
         <li><b>Food photos and barcodes.</b> When you scan a photo of your food, the photo and your optional note go over an encrypted connection to the same server of ours. Our own AI lists the foods it sees with their grams, and the server calculates the calories from a nutrition table. Nothing is sent to any other company, and the photo is kept only in the server's memory until the answer is ready, then thrown away. When you scan a barcode, only the barcode number is sent to Open Food Facts, a free public food database, to look up the product's nutrition values.</li>
         <li><b>Forgot your password?</b> If you ask for a reset code, your email address goes to our server only to email you a 6-digit code. The code is kept in memory for 15 minutes; the address is never logged or saved on the server. The email is sent from our address BuildYourFuture@exvale.club through the email service Brevo, which, like any email service, keeps a delivery log (with the address it was sent to) for a limited time.</li>
+        <li><b>Leaderboard and profiles.</b> To be on the leaderboard you pick a name. The app then sends our server your name, the picture and "about me" text if you add them, and your numbers: day streak, best streak, how many problems and quest days you did, how many mission weeks you finished, and the date you last worked a problem. It never sends your problems, notes, sections or proofs. Other people using the app can see your name, picture, "about me" and numbers, and your place on the leaderboard, as long as "Show me on the leaderboard" is on. Turn it off in Profile &gt; Leaderboard &gt; Edit profile and nobody sees them any more.
+          <ul>
+            <li>Our server stores your name, picture, "about me", numbers, the date you joined and a random player number. It doesn't store your email or your IP address (your IP is kept in memory for an hour at most, to stop spam). The secret that proves a profile is yours is stored only as a scrambled hash.</li>
+            <li>Pictures are cropped and saved again by our server as a new 320 × 320 image, so no location, camera or other hidden data from your photo is kept.</li>
+            <li>If you report a player, we store which player you reported, your player number, the reason and the time, so the owner can check it. Players with several reports are hidden until they're checked.</li>
+            <li>Names and "about me" texts are checked against a list of words that aren't allowed. The owner of Build Your Future can hide a player, remove a picture or reset a name.</li>
+            <li><b>Deleting it:</b> Profile &gt; Leaderboard &gt; Edit profile &gt; "Delete my leaderboard profile" removes your name, picture, numbers and reports from our server right away. Your account and everything else stay on your iPhone. You can also email us.</li>
+            <li>Why we may use it: because you choose to put your profile on the leaderboard. You can take it off at any time.</li>
+          </ul>
+        </li>
+        <li><b>Developer keys.</b> If you type a developer key in Profile, the key and a random number for this install go to our server, which marks the key as used by that install number. Nothing else is sent.</li>
         <li>Your saved proof photos and videos stay on your iPhone. Nobody else can see them, not even us.</li>
         <li>The app can't see or access your phone, your other apps, your messages or your Apple ID. With Screen Time (paid accounts), Apple only gives the app a sealed reference to the apps you choose to lock, never their contents.</li>
         <li>Optional: if you add your own Anthropic API key, food photos and unreadable nutrition labels are sent to Anthropic (Claude) instead of our server.</li>
