@@ -55,9 +55,11 @@
     .nav { margin-left: auto; display: flex; align-items: center; gap: 8px; }
     .nav a {
       font-size: 17px; color: var(--muted); padding: 11px 16px; border-radius: 12px;
-      transition: color .15s, background .15s;
+      transition: color .15s, background .15s; white-space: nowrap;
     }
     .nav a:hover { color: var(--text); background: var(--card); }
+    @media (max-width: 1120px) { .nav a.n2 { display: none; } }
+    @media (max-width: 860px) { .nav a.n3 { display: none; } }
     @media (max-width: 640px) { .nav a:not(.cta-mini) { display: none; } }
     .cta-mini { color: #fff !important; background: var(--grad); font-weight: 700; padding: 12px 20px !important; }
     @media (max-width: 640px) { .topbar .wrap { height: 66px; } .brand img { width: 40px; height: 40px; } .brand b { font-size: 17px; } .brand small { font-size: 13px; } .nav a { font-size: 15px; } }
@@ -202,9 +204,10 @@
         <span><b>Build Your Future</b><small>brick by brick</small></span>
       </a>
       <nav class="nav">
-        <a href="#how">How it works</a>
-        <a href="#features">Features</a>
-        <a href="#install-video">Install video</a>
+        <a href="#how" class="n3">How it works</a>
+        <a href="#features" class="n3">Features</a>
+        <a href="#missions" class="n2">Missions</a>
+        <a href="#install-video" class="n2">Install video</a>
         <a href="#safety">Safety</a>
         <a href="store.html">Store</a>
         <a href="#download" class="cta-mini">Get the app</a>
@@ -279,6 +282,20 @@
       </div>
     </section>
 
+    <section id="missions">
+      <div class="wrap">
+        <p class="label">Missions &amp; quests</p>
+        <h2>Fix the big stuff. Brick by brick.</h2>
+        <p class="intro">Some problems take weeks, not one day: bad grades, being out of shape, always on your phone. Roll one as your mission for 1 to 4 weeks and beat it with quests you repeat, like 45 minutes of focused homework every day.</p>
+        <div class="card video" id="missions-video">
+          <video controls playsinline preload="metadata" poster="missions-video.jpg">
+            <source src="missions-video.mp4" type="video/mp4">
+          </video>
+          <div class="video-cap"><b>Watch: how Missions work</b> · big problems, quests you repeat, the focus timer and the leaderboard in about a minute (with voice-over)</div>
+        </div>
+      </div>
+    </section>
+
     <section id="features">
       <div class="wrap">
         <p class="label">Everything inside</p>
@@ -288,6 +305,7 @@
           <div class="card"><div class="chip" style="background:#3B82F6">WP</div><h3>Work The Problem</h3><p>Unlimited sections and problems. Type, paste a list or speak them in English.</p></div>
           <div class="card"><div class="chip" style="background:#D97706">FX</div><h3>How to fix it</h3><p>Every problem comes with practical fixes, plus your own "My plan" to make it specific.</p></div>
           <div class="card"><div class="chip" style="background:#7B5CFF">RL</div><h3>The roll</h3><p>Roll All Problems or Roll Selection. Haptics, glow and confetti when it lands.</p></div>
+          <div class="card"><div class="chip" style="background:#4F46E5">MS</div><h3>Missions</h3><p>Big problems that take weeks. Roll one as your 1 to 4-week mission and beat it with quests you repeat. <a href="#missions" style="color:var(--accent)">Watch how</a></p></div>
           <div class="card"><div class="chip" style="background:#DC2626">LK</div><h3>Daily 17:00 lock</h3><p>Popup, notification and strong lock. Proof is the only way out.</p></div>
           <div class="card"><div class="chip" style="background:#65A30D">HG</div><h3>Home Gym</h3><p>Starter, Mid and High calisthenics workouts with a set and rep timer, max 30 sec rest, and a 3D person showing every exercise. Turn him around 360°.</p></div>
           <div class="card"><div class="chip" style="background:#06B6D4">10K</div><h3>10k steps</h3><p>Live step counter on the Home Gym screen. Hit 10,000 every day.</p></div>
