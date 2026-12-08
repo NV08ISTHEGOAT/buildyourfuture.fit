@@ -44,7 +44,7 @@
   <main>
     <div class="wrap">
       <h1>Privacy &amp; Apple ID policy</h1>
-      <p class="updated">Last updated: 7 December 2026 · applies to the Build Your Future iPhone app, the Exvale Club Android app, the Build Your Future Installer for Windows, exvale.club and the Build Your Future store.</p>
+      <p class="updated">Last updated: 8 December 2026 · applies to the Build Your Future iPhone app, the Exvale Club Android app, the Build Your Future Installer for Windows, exvale.club and the Build Your Future store.</p>
 
       <div class="summary">
         <p style="color:var(--text);font-weight:700;margin-bottom:6px">In short</p>
@@ -107,10 +107,10 @@
       <h2 id="android">The Exvale Club Android app</h2>
       <p>The Android app (on Google Play as "Exvale Club", package <code>club.exvale.app</code>) works like the iPhone app, with these Android details:</p>
       <ul>
-        <li>Your account, problems, plans, proofs and streaks are stored on your phone. Android's own backup to your Google account keeps a copy of your account, problems and lock settings; your proof photos and videos are left out of that backup.</li>
+        <li>Your account, problems, plans, proofs, streaks, steps, food log and calculator answers are stored on your phone and never sent anywhere. Android's own backup to your Google account keeps a copy of your account, problems and lock settings; your proof photos and videos are left out of that backup.</li>
         <li><b>AI proof check.</b> The same as on iPhone: the photos (or a few still frames from your video), the problem text and your note go over an encrypted connection (HTTPS) to our own proof-check server. They are kept only in the server's memory during the check, then thrown away. Nothing is sent to any other company.</li>
         <li><b>Forgot your password?</b> The same as on iPhone: your email address goes to our server and to the email service Brevo only to send you a 6-digit code.</li>
-        <li><b>Photos and camera.</b> The camera opens only when you take proof. When you pick from your library, the app uses Android's photo picker, so it gets only the photos you choose and has no permission to read your storage.</li>
+        <li><b>Photos and camera.</b> The camera opens only when you take proof or scan food. When you pick from your library, the app uses Android's photo picker, so it gets only the photos you choose and has no permission to read your storage.</li>
         <li><b>Mic button.</b> Speaking instead of typing uses Android's built-in speech recognizer (usually Google's), which may process your voice on Google's servers. Our app never receives the audio, only the text.</li>
         <li><b>17:00 reminder.</b> A notification made on your phone. Nothing is sent.</li>
         <li><b>Strong lock (optional).</b> You switch it on yourself, after the app explains it:
@@ -121,7 +121,11 @@
             <li>While the lock runs, a "Strong lock is on" notification shows.</li>
           </ul>
         </li>
-        <li>Coach and the food scanner aren't in the Android app yet, so nothing is sent for those.</li>
+        <li><b>Food scanner, food photo.</b> Only when you tap Take photo or Choose from photos: the phone makes the photo smaller (at most 1024 pixels) and sends it, with your note if you typed one, over an encrypted connection to our own server. No account, email or name is sent. Our own AI on that server looks at it in memory only, then the photo is thrown away; nothing is saved. Only the list of foods it found (not the photo) is remembered for an hour, so the same photo gives the same answer. If our server can't be reached, the app makes a rough guess on your phone and sends nothing.</li>
+        <li><b>Food scanner, barcode and label.</b> The barcode is read on your phone. Only the barcode number goes to Open Food Facts, a free public food database, to look up the product. Without a barcode, the nutrition label is read on your phone and nothing is sent. "Add a food" only downloads our food table.</li>
+        <li><b>Google ML Kit.</b> The food scanner reads barcodes, labels and food on your phone with Google's ML Kit. When you use it, ML Kit sends Google technical diagnostics: phone model, Android version, app version, speed, image size, error codes and a device identifier. It doesn't send your photos or the text it reads. Google <a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">describes this here</a>.</li>
+        <li><b>Steps.</b> Counted by your phone's own step sensor (the Physical activity permission), only while the app is open, plus one reading just after midnight. Steps are saved on your phone and never sent anywhere, not even to the leaderboard.</li>
+        <li>Coach isn't in the Android app yet, so nothing is sent for it.</li>
         <li>No ads, no analytics, no tracking.</li>
         <li><b>Deleting your account:</b> Profile &gt; Delete account &gt; "Delete for good" removes your account and every problem, proof, photo and video from your phone. Our server keeps nothing linked to your account. More on the <a href="delete-account.html">Delete your account</a> page.</li>
       </ul>
