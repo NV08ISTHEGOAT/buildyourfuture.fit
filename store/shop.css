@@ -70,8 +70,8 @@ h1 { font-size: clamp(30px, 4.2vw, 42px); line-height: 1.08; font-weight: 900; m
 .size .tagrec { display: none; }
 .size .left { grid-column: 1 / -1; margin-bottom: -4px; font-size: 12px; font-weight: 800; letter-spacing: .3px; color: var(--good); }
 .size .left.low { color: #FBBF24; }
-.size.out { opacity: .55; cursor: not-allowed; }
-.size.out:hover { border-color: var(--line); }
+.size.out { opacity: .55; }
+.size.out.sel { opacity: .8; }
 .size.out .left { color: var(--bad); }
 .size.out .letter { text-decoration: line-through; }
 .stockline { font-size: 15px; font-weight: 800; color: var(--good); margin: 0 0 10px; }
@@ -81,6 +81,7 @@ h1 { font-size: clamp(30px, 4.2vw, 42px); line-height: 1.08; font-weight: 900; m
 .notify b { display: block; font-size: 16px; margin-bottom: 8px; }
 .nrow { display: flex; gap: 8px; flex-wrap: wrap; }
 .nrow input, .formcard input[type=text], .formcard input[type=email] { flex: 1; min-width: 180px; height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); padding: 0 14px; font-size: 16px; }
+.formcard input[type=text], .formcard input[type=email] { flex: none; }
 .nrow input:focus, .formcard input:focus { outline: none; border-color: var(--accent); }
 .fine { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
 .fine a, .lead a { color: var(--accent); }

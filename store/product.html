@@ -179,7 +179,6 @@
         var b = document.createElement("button");
         b.type = "button"; b.className = "size" + (s === size ? " sel" : "") + (s === rec ? " rec" : "") + (out ? " out" : "");
         b.setAttribute("role", "radio"); b.setAttribute("aria-checked", s === size ? "true" : "false");
-        if (out) b.setAttribute("aria-disabled", "true");
         b.innerHTML = (lt ? '<span class="left' + (!out && n <= 2 ? " low" : "") + '">' + S.esc(lt) + "</span>" : "") +
           '<span class="letter">' + s + (s === rec ? '<span class="tagrec">YOU</span>' : "") + "</span>" +
           '<span class="st"><i>Height</i>' + st.height + "<small>" + st.heightFt + "</small></span>" +
@@ -272,7 +271,7 @@
       if (!out) return;
       $("notifyTitle").textContent = "Email me when " + (p.one ? "it's" : "size " + size + " is") + " back";
       var done = asked[size];
-      $("notifyEmail").style.display = $("notifyBtn").style.display = done ? "none" : "";
+      $("notifyEmail").style.display = $("notifyBtn").style.display = box.querySelector(".fine").style.display = done ? "none" : "";
       if (done) { $("notifyMsg").textContent = done; $("notifyMsg").classList.remove("err"); }
       else if (!$("notifyMsg").classList.contains("err")) $("notifyMsg").textContent = "";
     }

@@ -80,8 +80,10 @@
           return '<li class="' + cls + '"><b>' + s[1] + "</b><small>" + s[2] + "</small></li>";
         }).join("") + "</ol>";
         if (o.tracking_url || o.tracking_number) {
-          html += '<div class="trackbox">' + (o.carrier ? "Carrier: <b>" + S.esc(o.carrier) + "</b><br>" : "") +
-            (o.tracking_number ? "Tracking number: <b>" + S.esc(o.tracking_number) + "</b>" : "") +
+          var info = [];
+          if (o.carrier) info.push("Carrier: <b>" + S.esc(o.carrier) + "</b>");
+          if (o.tracking_number) info.push("Tracking number: <b>" + S.esc(o.tracking_number) + "</b>");
+          html += '<div class="trackbox">' + (info.length ? info.join("<br>") : "Your tracking link:") +
             (/^https?:\/\//.test(o.tracking_url || "") ? '<br><a class="btn btn-primary" target="_blank" rel="noopener" href="' + S.esc(o.tracking_url).replace(/"/g, "&quot;") + '">Track your package</a>' : "") + "</div>";
         }
         if (o.note && !o.test) html += '<p class="fine" style="font-size:14px">' + S.esc(o.note) + "</p>";
