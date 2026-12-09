@@ -165,7 +165,13 @@
   function clear() { save([]); }
 
   // ---------------------------------------------------------------- stock (5 per size, back every Monday)
-  var RESTOCK = "Monday";
+  var RESTOCK = "Monday", RESTOCK_AT = 0;          // RESTOCK_AT: next Monday 00:00 (unix seconds, from the server)
+  function countdown() {                            // "2d 4h", "5h 12m", "9m"
+    if (!RESTOCK_AT) return "";
+    var s = Math.max(0, RESTOCK_AT - Date.now() / 1000);
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    return d ? d + "d " + h + "h" : h ? h + "h " + m + "m" : Math.max(1, m) + "m";
+  }
   function left(id, size) {                         // null = not known yet (the server hasn't answered)
     var p = PRODUCTS[id];
     return p && p.left && typeof p.left[size] === "number" ? p.left[size] : null;
@@ -173,7 +179,7 @@
   function leftText(id, size) {                     // "5 of 5 left" · bottles "5 left" · "Sold out · back Monday"
     var n = left(id, size), p = PRODUCTS[id];
     if (n === null) return "";
-    if (n <= 0) return "Sold out · back " + RESTOCK;
+    if (n <= 0) return "Sold out · back " + RESTOCK + (RESTOCK_AT ? " · " + countdown() : "");
     return p.one ? n + " left" : n + " of " + ((p.total && p.total[size]) || n) + " left";
   }
   function inBasket(id, size) {
@@ -192,7 +198,7 @@
     return fetch(API + path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {})
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) {
-          if (!r.ok) throw new Error(j.detail || "Something went wrong. Try again in a minute.");
+          if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : r.status === 422 ? "Check what you typed and try again." : "Something went wrong. Try again in a minute.");
           return j;
         });
       }, function () { throw new Error("No connection to the store. Try again in a minute."); });
@@ -207,6 +213,7 @@
         }
       });
       if (s.restock) RESTOCK = s.restock;
+      if (s.restock_at) RESTOCK_AT = s.restock_at;
       if (typeof s.shipping === "number") SHIPPING = s.shipping;
       return s;
     });
@@ -229,7 +236,12 @@
     shipping: function () { return SHIPPING; },
     euro: euro, esc: esc, stats: stats, sizeText: sizeText, findSize: findSize, photos: photos, cover: function (id) { return BASE + PRODUCTS[id].cover; },
     load: load, add: add, setQty: setQty, clear: clear, pieces: pieces, badge: badge,
-    left: left, leftText: leftText, inBasket: inBasket, restock: function () { return RESTOCK; },
+    left: left, leftText: leftText, inBasket: inBasket, restock: function () { return RESTOCK; }, countdown: countdown,
+    notifyMe: function (email, id, size) { return call("/v1/shop/notify", { email: email, product: id, size: size }); },
+    track: function (no, email) { return call("/v1/shop/track", { no: no, email: email }); },
+    subscribe: function (email, consent) { return call("/v1/shop/subscribe", { email: email, consent: !!consent }); },
+    confirmList: function (token) { return call("/v1/shop/subscribe/confirm", { token: token }); },
+    unsubscribe: function (token) { return call("/v1/shop/unsubscribe", { token: token }); },
     status: status, checkout: checkout
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", badge); else badge();

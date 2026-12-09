@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- (c) 2026 Build Your Future. All rights reserved. Not open source: copying, saving, reusing or republishing this code is not allowed. EULA: https://exvale.club/eula.html -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where's my order? · Build Your Future</title>
+  <meta name="description" content="See where your Build Your Future order is: paid, being made, shipped or delivered, with the tracking link.">
+  <meta name="copyright" content="© 2026 Build Your Future. All rights reserved.">
+  <meta name="theme-color" content="#0E1117">
+  <link rel="icon" href="../icon.png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        <img src="../icon.png" alt="">
+        <span><b>Build Your Future</b><small>brick by brick</small></span>
+      </a>
+      <nav class="nav">
+        <a href="../index.html" class="hide-sm">Home</a>
+        <a href="../store.html#collection">Store</a>
+        <a href="basket.html" class="basket-link" aria-label="Basket">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+          <span class="count" data-basket-count style="display:none">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a class="back" href="../store.html#collection">← Store</a>
+    <h1 class="page">Where's my order?</h1>
+    <p class="lead">Type your order number and the email you paid with. You find both in your order confirmation email.</p>
+    <form class="formcard" id="f" novalidate>
+      <label>Order number<input id="no" type="text" placeholder="BYF1001" autocomplete="off" autocapitalize="characters" maxlength="24"></label>
+      <label>Email you paid with<input id="em" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254"></label>
+      <button class="btn btn-primary" type="submit" id="go">Show my order</button>
+      <p class="msg" id="msg" aria-live="polite" style="margin-top:10px"></p>
+    </form>
+    <div id="out" aria-live="polite"></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Build Your Future™. All rights reserved. Designs and logos may not be copied.</span>
+      <span><a href="../index.html">Home</a> · <a href="../shipping-returns.html">Shipping &amp; returns</a> · <a href="../eula.html">EULA &amp; Terms</a> · <a href="../privacy.html#store">Privacy</a></span>
+    </div>
+  </footer>
+
+  <script src="shop.js"></script>
+  <script>
+  (function () {
+    var S = window.Shop, $ = function (x) { return document.getElementById(x); };
+    var STEPS = [
+      ["paid", "Paid", "We have your order."],
+      ["made", "Being made", "Printed just for you in 2 – 5 working days."],
+      ["shipped", "Shipped", "On its way, usually 4 – 7 days."],
+      ["delivered", "Delivered", "The carrier says it's at your door."]
+    ];
+    var q = new URLSearchParams(location.search).get("no");
+    if (q) $("no").value = q.slice(0, 24);
+    ($("no").value ? $("em") : $("no")).focus();
+
+    function show(o) {
+      var at = -1;
+      STEPS.forEach(function (s, i) { if (s[0] === o.stage) at = i; });
+      var html = '<div class="formcard"><h2>Order ' + S.esc(o.no) + "</h2>" +
+        '<p class="when">Ordered ' + new Date(o.ordered * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + "</p>" +
+        (o.test ? '<p class="testnote" style="display:block">TEST ORDER: nothing is made or shipped.</p>' : "");
+      if (o.stage === "canceled") {
+        html += '<p style="color:var(--bad);font-weight:800">This order was canceled.</p>' +
+          '<p class="fine" style="font-size:14px">Questions? Email <a href="mailto:BuildYourFuture@exvale.club">BuildYourFuture@exvale.club</a> with your order number.</p>';
+      } else {
+        html += '<ol class="steps">' + STEPS.map(function (s, i) {
+          var cls = i < at || (i === at && i === STEPS.length - 1) ? "done" : i === at ? "now" : "";
+          if (i === at && s[0] === "paid") cls = "done";
+          return '<li class="' + cls + '"><b>' + s[1] + "</b><small>" + s[2] + "</small></li>";
+        }).join("") + "</ol>";
+        if (o.tracking_url || o.tracking_number) {
+          html += '<div class="trackbox">' + (o.carrier ? "Carrier: <b>" + S.esc(o.carrier) + "</b><br>" : "") +
+            (o.tracking_number ? "Tracking number: <b>" + S.esc(o.tracking_number) + "</b>" : "") +
+            (/^https?:\/\//.test(o.tracking_url || "") ? '<br><a class="btn btn-primary" target="_blank" rel="noopener" href="' + S.esc(o.tracking_url).replace(/"/g, "&quot;") + '">Track your package</a>' : "") + "</div>";
+        }
+        if (o.note && !o.test) html += '<p class="fine" style="font-size:14px">' + S.esc(o.note) + "</p>";
+      }
+      $("out").innerHTML = html + "</div>";
+      $("out").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    $("f").onsubmit = function (e) {
+      e.preventDefault();
+      var no = $("no").value.trim(), em = $("em").value.trim(), msg = $("msg");
+      msg.classList.add("err");
+      if (!/\d{4}/.test(no)) { msg.textContent = "Type your order number, for example BYF1001."; return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = "Type the email you paid with."; return; }
+      msg.classList.remove("err"); msg.textContent = "Looking it up…"; $("go").disabled = true; $("out").innerHTML = "";
+      S.track(no, em).then(function (o) { msg.textContent = ""; show(o); })
+        .catch(function (err) { msg.classList.add("err"); msg.textContent = err.message; })
+        .then(function () { $("go").disabled = false; });
+    };
+  })();
+  </script>
+</body>
+</html>

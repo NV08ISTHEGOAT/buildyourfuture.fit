@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- (c) 2026 Build Your Future. All rights reserved. Not open source: copying, saving, reusing or republishing this code is not allowed. EULA: https://exvale.club/eula.html -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drop list · Build Your Future</title>
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="copyright" content="© 2026 Build Your Future. All rights reserved.">
+  <meta name="theme-color" content="#0E1117">
+  <link rel="icon" href="../icon.png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        <img src="../icon.png" alt="">
+        <span><b>Build Your Future</b><small>brick by brick</small></span>
+      </a>
+      <nav class="nav">
+        <a href="../index.html" class="hide-sm">Home</a>
+        <a href="../store.html#collection">Store</a>
+        <a href="basket.html" class="basket-link" aria-label="Basket">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+          <span class="count" data-basket-count style="display:none">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top:30px">
+    <div class="bigmsg" id="box"><div class="ic">…</div><h1 class="page" style="font-size:26px">One moment</h1></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Build Your Future™. All rights reserved. Designs and logos may not be copied.</span>
+      <span><a href="../index.html">Home</a> · <a href="order.html">Where's my order?</a> · <a href="../privacy.html#store">Privacy</a></span>
+    </div>
+  </footer>
+
+  <script src="shop.js"></script>
+  <script>
+  (function () {
+    var S = window.Shop, box = document.getElementById("box");
+    var p = new URLSearchParams(location.search), confirm = p.get("confirm"), unsub = p.get("unsub");
+    if (confirm || unsub) history.replaceState(null, "", location.pathname);    // the code doesn't stay in the address bar
+    function show(icon, title, text) {
+      box.innerHTML = '<div class="ic">' + icon + '</div><h1 class="page" style="font-size:26px">' + S.esc(title) + "</h1><p>" + text + "</p>" +
+        '<a class="btn btn-primary" href="../store.html#collection">Go to the store</a>';
+    }
+    if (confirm) {
+      S.confirmList(confirm).then(function () {
+        show("✓", "You're on the list!", "We'll email you when there's a new drop or a sold-out size is back. Every email has a link to unsubscribe with one click.");
+      }).catch(function (e) { show("?", "That didn't work", S.esc(e.message)); });
+    } else if (unsub) {
+      S.unsubscribe(unsub).then(function () {
+        show("✓", "You're unsubscribed", "You won't get drop emails from us anymore, and your email address is deleted from the list. Changed your mind? Sign up again at the bottom of the store page.");
+      }).catch(function (e) { show("?", "That didn't work", S.esc(e.message) + ' Or email <a href="mailto:BuildYourFuture@exvale.club" style="color:var(--accent)">BuildYourFuture@exvale.club</a> and we\'ll remove you.'); });
+    } else {
+      show("✉", "The drop list", 'Get an email for new drops and Monday restocks: sign up at the bottom of the store page. To unsubscribe, use the link in any of our emails, or email <a href="mailto:BuildYourFuture@exvale.club" style="color:var(--accent)">BuildYourFuture@exvale.club</a>.');
+      box.querySelector(".btn").setAttribute("href", "../store.html#drops");
+    }
+  })();
+  </script>
+</body>
+</html>

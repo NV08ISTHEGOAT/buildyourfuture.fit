@@ -80,6 +80,12 @@
           <button class="addbtn" id="add" type="button" disabled>Loading…</button>
         </div>
         <p class="msg" id="msg" aria-live="polite"></p>
+        <form class="notify" id="notify" style="display:none" novalidate>
+          <b id="notifyTitle">Email me when it's back</b>
+          <div class="nrow"><input type="email" id="notifyEmail" placeholder="Your email" autocomplete="email" maxlength="254" aria-label="Your email"><button class="go" type="submit" id="notifyBtn">Email me</button></div>
+          <p class="fine">One email when it's back, then we delete your address. <a href="../privacy.html#store">Privacy</a></p>
+          <p class="msg" id="notifyMsg" aria-live="polite"></p>
+        </form>
         <div class="added" id="added">
           <span id="addedText"></span>
           <a class="btn btn-primary" href="basket.html">View basket &amp; pay</a>
@@ -102,7 +108,7 @@
   <footer>
     <div class="wrap">
       <span>© 2026 Build Your Future™. All rights reserved. Designs and logos may not be copied.</span>
-      <span><a href="../index.html">Home</a> · <a href="../shipping-returns.html">Shipping &amp; returns</a> · <a href="../eula.html">EULA &amp; Terms</a> · <a href="../privacy.html">Privacy</a></span>
+      <span><a href="../index.html">Home</a> · <a href="order.html">Where's my order?</a> · <a href="../shipping-returns.html">Shipping &amp; returns</a> · <a href="../eula.html">EULA &amp; Terms</a> · <a href="../privacy.html">Privacy</a></span>
     </div>
   </footer>
 
@@ -184,10 +190,6 @@
       });
     }
     function pick(s) {
-      if (S.left(id, s) === 0) {                     // sold out this week
-        $("msg").textContent = "Size " + s + " is sold out this week. It's back on " + S.restock() + "."; $("msg").classList.add("err");
-        return;
-      }
       size = s; drawSizes(); label();
       $("msg").textContent = ""; $("msg").classList.remove("err");
     }
@@ -219,7 +221,6 @@
       out.style.display = "block";
       out.innerHTML = 'Your size: <b class="big">' + r.size + "</b> · " + S.esc(r.why) + " " + S.esc(p.tip) +
         (S.left(id, r.size) === 0 ? " <b>" + r.size + " is sold out this week, it's back on " + S.esc(S.restock()) + ".</b>" : "");
-      if (S.left(id, r.size) === 0) { drawSizes(); return; }
       pick(r.size);
     }
     $("goM").onclick = function () { find(false); };
@@ -251,7 +252,7 @@
       drawStock();
       if (!open) return;
       if (size && n !== null && n <= 0) {
-        add.disabled = true; add.textContent = "Sold out · back " + S.restock();
+        add.disabled = true; add.textContent = S.leftText(id, size);
       } else if (size && mx <= 0) {
         add.disabled = true; add.textContent = n !== null && n <= S.MAX_EACH ? "All " + n + " left are in your basket" : "Max " + S.MAX_EACH + " per order are in your basket";
       } else {
@@ -260,7 +261,33 @@
         add.textContent = size ? "Add to basket · " + S.euro(p.price * qty) : "Choose your size";
       }
       $("minus").disabled = qty <= 1; $("plus").disabled = qty >= Math.max(1, mx);
+      drawNotify();
     }
+
+    // ---- sold out: "Email me when it's back" (one email on Monday, then the address is deleted)
+    var asked = {};
+    function drawNotify() {
+      var box = $("notify"), out = size && S.left(id, size) === 0;
+      box.style.display = out ? "" : "none";
+      if (!out) return;
+      $("notifyTitle").textContent = "Email me when " + (p.one ? "it's" : "size " + size + " is") + " back";
+      var done = asked[size];
+      $("notifyEmail").style.display = $("notifyBtn").style.display = done ? "none" : "";
+      if (done) { $("notifyMsg").textContent = done; $("notifyMsg").classList.remove("err"); }
+      else if (!$("notifyMsg").classList.contains("err")) $("notifyMsg").textContent = "";
+    }
+    $("notify").onsubmit = function (e) {
+      e.preventDefault();
+      var em = $("notifyEmail").value.trim(), m = $("notifyMsg"), forSize = size;
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { m.textContent = "Fill in your email address."; m.classList.add("err"); return; }
+      $("notifyBtn").disabled = true; m.textContent = "…"; m.classList.remove("err");
+      S.notifyMe(em, id, forSize).then(function () {
+        asked[forSize] = "Done! We'll email you when " + (p.one ? "the " + p.name : "size " + forSize) + " is back on " + S.restock() + ".";
+        drawNotify();
+      }).catch(function (err) { m.textContent = err.message; m.classList.add("err"); })
+        .then(function () { $("notifyBtn").disabled = false; });
+    };
+    setInterval(function () { drawSizes(); label(); }, 60000);   // keeps the countdown fresh
     $("qty").textContent = qty;
     $("minus").onclick = function () { if (qty > 1) { qty--; $("qty").textContent = qty; label(); } };
     $("plus").onclick = function () { if (qty < maxQty()) { qty++; $("qty").textContent = qty; label(); } };
@@ -278,7 +305,6 @@
 
     drawSizes();
     S.status().then(function (s) {
-      if (size && !p.one && S.left(id, size) === 0) size = "";    // picked before we knew it's sold out
       showPrice(); drawSizes(); drawStock();
       if (!s.open) { $("add").textContent = "Coming soon"; return; }
       open = true;

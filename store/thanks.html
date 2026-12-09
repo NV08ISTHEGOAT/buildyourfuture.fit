@@ -57,7 +57,7 @@
   </main>
 
   <footer>
-    <div class="wrap">© 2026 Build Your Future™ · <a href="../shipping-returns.html">Shipping &amp; returns</a> · <a href="mailto:BuildYourFuture@exvale.club">BuildYourFuture@exvale.club</a></div>
+    <div class="wrap">© 2026 Build Your Future™ · <a href="order.html">Where's my order?</a> · <a href="../shipping-returns.html">Shipping &amp; returns</a> · <a href="mailto:BuildYourFuture@exvale.club">BuildYourFuture@exvale.club</a></div>
   </footer>
 
   <script src="shop.js"></script>
@@ -88,7 +88,8 @@
         "<table>" + rows + "</table>" +
         '<div class="next"><ul><li>Your order is printed for you in 2 – 5 working days.</li>' +
         "<li>Then it ships from Europe, usually in 4 – 7 days.</li>" +
-        "<li>You'll get the tracking link by email as soon as it ships.</li></ul></div>" +
+        "<li>You'll get the tracking link by email as soon as it ships.</li>" +
+        '<li>Check it anytime: <a href="order.html' + (o.order ? "?no=" + encodeURIComponent(o.order) : "") + '" style="color:var(--accent)">Where\'s my order?</a> (your order number + the email you paid with).</li></ul></div>' +
         '<p style="margin-top:14px;font-size:14px;color:var(--muted)">No email? Check your spam folder, or mail <a href="mailto:BuildYourFuture@exvale.club">BuildYourFuture@exvale.club</a>' +
         (o.order ? " with your order number" : "") + ".</p>" +
         '<a class="btn" href="../store.html">Back to the store</a>');

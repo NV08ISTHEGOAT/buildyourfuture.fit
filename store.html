@@ -80,6 +80,20 @@
     .stock { font-size: 13px; font-weight: 800; color: var(--good); margin-top: 2px; }
     .stock.low { color: #FBBF24; }
     .stock.out { color: var(--bad); }
+    .signup { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+    @media (max-width: 800px) { .signup { grid-template-columns: 1fr; } }
+    .signup h2 { font-size: clamp(22px, 3vw, 30px); }
+    .signup p.sub { color: #C9D0DC; font-size: 15px; }
+    .signup form { display: grid; gap: 10px; }
+    .signup input[type=email] { height: 50px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); padding: 0 14px; font: inherit; font-size: 16px; }
+    .signup input[type=email]:focus { outline: none; border-color: var(--accent); }
+    .signup .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: #C9D0DC; cursor: pointer; }
+    .signup .consent input { width: 18px; height: 18px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+    .signup .consent a { color: var(--accent); }
+    .signup .buy { margin-top: 0; }
+    .signup .msg { min-height: 20px; font-size: 14px; color: var(--muted); }
+    .signup .msg.err { color: var(--bad); }
+    .signup .msg.ok { color: var(--good); }
     .buy { margin-top: auto; height: 50px; border-radius: 12px; border: 1px dashed #3a4152; background: transparent; color: var(--muted); font: inherit; font-weight: 800; font-size: 16px; cursor: not-allowed; }
     .buy.live { border: 0; background: var(--grad); color: #fff; cursor: pointer; }
     .buy.live:disabled { opacity: .7; cursor: wait; }
@@ -259,6 +273,24 @@
       </div>
     </section>
 
+    <section id="drops" style="padding-top:10px">
+      <div class="wrap">
+        <div class="signup">
+          <div>
+            <p class="label">Drop list</p>
+            <h2>Get an email for new drops and Monday restocks.</h2>
+            <p class="sub">Only when there's a new drop or a sold-out size is back. Unsubscribe with one click.</p>
+          </div>
+          <form id="dropForm" novalidate>
+            <input type="email" id="dropEmail" placeholder="Your email" autocomplete="email" maxlength="254" aria-label="Your email">
+            <label class="consent"><input type="checkbox" id="dropOk"><span>I want emails from Exvale Club about new drops and Monday restocks. I can unsubscribe anytime. <a href="privacy.html#store">Privacy</a></span></label>
+            <button type="submit" class="buy live" id="dropBtn">Sign me up</button>
+            <p class="msg" id="dropMsg" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <section>
       <div class="wrap">
         <p class="label">Good to know</p>
@@ -266,6 +298,8 @@
         <div class="faq" style="margin-top:20px">
           <div class="q"><b>How do I order?</b><span>Tap a piece, use "Find my size" (height and weight, in cm/kg or feet/lb), add it to your basket and pay for everything at once on a secure payment page.</span></div>
           <div class="q"><b>Shipping</b><span>Free: shipping to the EU and the UK is included in every price. Every piece is made for you in 2 – 5 working days, then delivery takes about 4 – 7 days. You get the tracking link by email. The CamelBak bottle is made in the US and takes about 15 – 20 days in total.</span></div>
+          <div class="q"><b>Where's my order?</b><span>Open <a href="store/order.html" style="color:var(--accent)">Where's my order</a> and type your order number and the email you paid with. You also get the tracking link by email as soon as it ships.</span></div>
+          <div class="q"><b>Sold out?</b><span>Every piece comes in 5 per size each week. Sold-out sizes are back every Monday: tap the size and leave your email, and we'll send you one email when it's back.</span></div>
           <div class="q"><b>How can I pay?</b><span>Card, PayPal, iDEAL, Apple Pay and Google Pay, on a secure Stripe payment page. We never see your card details.</span></div>
           <div class="q"><b>Wrong size or changed your mind?</b><span>Return it within 14 days after delivery. Unworn and unwashed, you pay the return shipping, we refund the rest. <a href="shipping-returns.html" style="color:var(--accent)">Shipping &amp; returns</a></span></div>
           <div class="q"><b>Between two sizes?</b><span>Oversized Hoodie: your normal size fits loose, one size up for the extra-baggy look. Heavyweight Tee: take your normal size. Regular pieces: size up. Compression tee: size up if you're muscular.</span></div>
@@ -278,7 +312,7 @@
   <footer>
     <div class="wrap">
       <span>© 2026 Build Your Future™. All rights reserved. Designs and logos may not be copied.</span>
-      <span><a href="index.html">Home</a> · <a href="shipping-returns.html">Shipping &amp; returns</a> · <a href="eula.html">EULA &amp; Terms</a> · <a href="privacy.html">Privacy</a></span>
+      <span><a href="index.html">Home</a> · <a href="store/order.html">Where's my order?</a> · <a href="shipping-returns.html">Shipping &amp; returns</a> · <a href="eula.html">EULA &amp; Terms</a> · <a href="privacy.html">Privacy</a></span>
     </div>
   </footer>
   <script src="store/shop.js"></script>
@@ -303,12 +337,29 @@
           el.textContent = S.leftText(card.dataset.id, p.sizes[0]);
           card.querySelector(".sizes").before(el);
         }
-        if (sold) card.querySelector(".buy").textContent = "Sold out · back " + S.restock();
+        if (sold) card.querySelector(".buy").textContent = "Sold out · back " + S.restock() + " · " + S.countdown();
         if (!s.open) card.querySelector(".buy").textContent = "View · coming soon";
       });
       if (s.open) document.getElementById("dropBadge").textContent = "DROP 001 · OUT NOW";
       if (s.open && s.test) document.getElementById("testNote").style.display = "block";
     }).catch(function () { /* store server not reachable: the cards still open the product pages */ });
+
+    // Drop list: double opt-in, the box is never ticked for you
+    var f = document.getElementById("dropForm"), msg = document.getElementById("dropMsg"), btn = document.getElementById("dropBtn");
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var em = document.getElementById("dropEmail").value.trim();
+      msg.className = "msg err";
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = "Fill in your email address."; return; }
+      if (!document.getElementById("dropOk").checked) { msg.textContent = "Tick the box to say you want the emails."; return; }
+      btn.disabled = true; msg.className = "msg"; msg.textContent = "…";
+      S.subscribe(em, true).then(function () {
+        msg.className = "msg ok";
+        msg.textContent = "Almost done: we sent you an email. Tap the link in it to join the list (check spam too).";
+        f.reset();
+      }).catch(function (err) { msg.className = "msg err"; msg.textContent = err.message; })
+        .then(function () { btn.disabled = false; });
+    };
   })();
   </script>
 </body>
