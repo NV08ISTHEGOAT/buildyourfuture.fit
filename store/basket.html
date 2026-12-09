@@ -77,7 +77,7 @@
       box.innerHTML = '<div class="basket"><div class="lines">' + rows + "</div>" +
         '<div class="block summary"><h2>Summary</h2>' +
         '<div class="sumrow"><span>' + n + (n === 1 ? " piece" : " pieces") + "</span><span>" + S.euro(sub) + "</span></div>" +
-        '<div class="sumrow"><span>Shipping (€6 per piece · EU + UK)</span><span>' + S.euro(ship) + "</span></div>" +
+        '<div class="sumrow"><span>Shipping · EU + UK</span><span>' + (ship ? S.euro(ship) : "Free") + "</span></div>" +
         '<div class="sumrow total"><span>Total</span><span>' + S.euro(sub + ship) + "</span></div>" +
         '<button class="paybtn' + (open ? "" : " off") + '" id="pay" type="button"' + (open ? "" : " disabled") + ">" +
         (open ? "🔒 Pay securely · " + S.euro(sub + ship) : checked ? "Coming soon" : "Loading…") + "</button>" +

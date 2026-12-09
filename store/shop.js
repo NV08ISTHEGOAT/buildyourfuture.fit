@@ -4,7 +4,7 @@
 (function () {
   var API = "https://cyan-otter-83814.zap.cloud:8443";
   var KEY = "exvale-basket-v1";
-  var MAX_PIECES = 10, MAX_EACH = 5, SHIPPING = 600;
+  var MAX_PIECES = 10, MAX_EACH = 5, SHIPPING = 0;   // shipping is included in the prices
   var BASE = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*$/, "");   // .../store/
 
   // Body measurements per size (inches / pounds), the same numbers as the size guide pictures.
@@ -20,42 +20,42 @@
 
   var PRODUCTS = {
     "oversized-hoodie": {
-      name: "Oversized Hoodie", price: 4500, kind: "top", fit: "Relaxed fit · heavyweight", sizes: ["S", "M", "L", "XL"],
+      name: "Oversized Hoodie", price: 5500, kind: "top", fit: "Relaxed fit · heavyweight", sizes: ["S", "M", "L", "XL"],
       cover: "oversized-hoodie.jpg", views: VIEWS,
       spec: "100% organic combed ring-spun cotton, heavy 350 g/m². Roomy relaxed fit, kangaroo pocket, 2×2 ribbed cuffs and hem. Logo on the chest.",
       tip: "Roomy on purpose: your normal size already fits loose. Want the extra-baggy look? Take one size up.",
       lean: 0
     },
     "hoodie": {
-      name: "Hoodie", price: 3500, kind: "top", fit: "Regular fit", sizes: ["XS", "S", "M", "L", "XL"],
+      name: "Hoodie", price: 4000, kind: "top", fit: "Regular fit", sizes: ["XS", "S", "M", "L", "XL"],
       cover: "regular-hoodie.jpg", views: VIEWS,
       spec: "288 g/m² fleece with a soft 100% cotton face. 3-panel hood, flat drawstrings, front pouch pocket. Logo on the chest.",
       tip: "A bit closer to the body. Between two sizes? Take the bigger one.",
       lean: 1
     },
     "heavyweight-tee": {
-      name: "Heavyweight Tee", price: 3000, kind: "top", fit: "Oversized · heavyweight", sizes: ["XS", "S", "M", "L", "XL"],
+      name: "Heavyweight Tee", price: 4000, kind: "top", fit: "Oversized · heavyweight", sizes: ["XS", "S", "M", "L", "XL"],
       cover: "oversized-tee.jpg", views: VIEWS,
       spec: "100% cotton, 240 g/m². Garment-dyed faded black, pre-shrunk. Boxy fit, dropped shoulders, wide neck rib.",
       tip: "Boxy and oversized: take your normal size.",
       lean: 0
     },
     "tee": {
-      name: "Tee", price: 2000, kind: "top", fit: "Regular fit", sizes: ["XS", "S", "M", "L", "XL"],
+      name: "Tee", price: 3000, kind: "top", fit: "Regular fit", sizes: ["XS", "S", "M", "L", "XL"],
       cover: "regular-tee.jpg", views: VIEWS,
       spec: "100% organic ring-spun cotton, 180 g/m² (GOTS certified). Soft, light, your everyday tee.",
       tip: "Regular fit. Between two sizes? Take the bigger one.",
       lean: 1
     },
     "compression-tee": {
-      name: "Compression Tee", price: 4500, kind: "top", fit: "Compression fit", sizes: ["XS", "S", "M", "L", "XL"],
+      name: "Compression Tee", price: 5000, kind: "top", fit: "Compression fit", sizes: ["XS", "S", "M", "L", "XL"],
       cover: "compression-tee.jpg", views: VIEWS.slice(0, 4),
       spec: "88% recycled polyester, 12% elastane, 230 g/m². Stretchy, sweat-wicking, UPF 50+. Short sleeves.",
       tip: "Tight like a second skin. Between two sizes or very muscular? Size up.",
       lean: 1
     },
     "baggy-sweatpants": {
-      name: "Baggy Gym Sweatpants", price: 5500, kind: "pants", fit: "Baggy · gym", sizes: ["XS", "S", "M", "L", "XL"],
+      name: "Baggy Gym Sweatpants", price: 6000, kind: "pants", fit: "Baggy · gym", sizes: ["XS", "S", "M", "L", "XL"],
       cover: "baggy-sweatpants.jpg", views: ["On a person · front", "On two people", "On a person · side", "Logo close-up", "Pocket & logo", "On a person · back", "Women's fit", "Front", "Back"],
       spec: "Heavy 308 g/m² stretch fabric (95% recycled polyester, 5% elastane). Wide leg, relaxed fit, elastic waist with drawstring, side pockets. Logo on the thigh.",
       tip: "Elastic waist with a drawstring. Between two sizes? Take the smaller one and loosen the string. Even baggier? One size up.",
@@ -63,13 +63,13 @@
     },
     // One-size pieces: size "ONE", no size finder. one = what shows instead of a size.
     "steel-tumbler": {
-      name: "Steel Tumbler", price: 3200, kind: "bottle", fit: "600 ml · metal straw", sizes: ["ONE"], one: "600 ml",
+      name: "Steel Tumbler", price: 4000, kind: "bottle", fit: "600 ml · metal straw", sizes: ["ONE"], one: "600 ml",
       cover: "steel-tumbler.jpg", views: ["On a person", "In your hand", "On the table", "Front", "Front · lid off", "Lying down", "Lid & straw", "Side", "Back"],
       spec: "Black stainless steel tumbler, 600 ml (20 oz), 7.9 × 21.4 cm. Lid and metal straw included. Logo printed on the front. Hand-wash only.",
       tip: "", lean: 0
     },
     "camelbak-bottle": {
-      name: "CamelBak Bottle", price: 4500, kind: "bottle", fit: "CamelBak Thrive · 750 ml", sizes: ["ONE"], one: "750 ml", from: "US",
+      name: "CamelBak Bottle", price: 5000, kind: "bottle", fit: "CamelBak Thrive · 750 ml", sizes: ["ONE"], one: "750 ml", from: "US",
       cover: "camelbak-bottle.jpg", views: ["In your hand", "At the gym", "Outside", "Front", "Lying down", "Cap & handle", "On your desk", "Side", "Back"],
       spec: "CamelBak Thrive flip-straw bottle, 739 ml (25 oz), charcoal. BPA-free Tritan Renew (50% recycled), leak-proof cap with a bite valve and a carry handle. Logo printed on the front.",
       tip: "", lean: 0
@@ -184,7 +184,7 @@
       (s.products || []).forEach(function (p) {          // the server's prices and sizes win
         if (PRODUCTS[p.id]) { PRODUCTS[p.id].price = p.price; PRODUCTS[p.id].sizes = p.sizes; }
       });
-      if (s.shipping) SHIPPING = s.shipping;
+      if (typeof s.shipping === "number") SHIPPING = s.shipping;
       return s;
     });
     return statusPromise;

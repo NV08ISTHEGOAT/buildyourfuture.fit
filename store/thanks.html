@@ -80,7 +80,7 @@
         rows += "<tr><td>" + (i ? "" : items.length > 1 ? "Items" : "Item") + "</td><td>" + esc(it.name) + (it.size === "ONE" ? "" : " · size " + esc(it.size)) + (it.qty > 1 ? " · " + it.qty + " pieces" : "") + "</td></tr>";
       });
       if (window.Shop) window.Shop.clear();      // paid: empty the basket
-      rows += "<tr><td>Paid</td><td>" + euro(o.total) + " (incl. shipping)</td></tr>";
+      rows += "<tr><td>Paid</td><td>" + euro(o.total) + " (shipping included)</td></tr>";
       if (o.email) rows += "<tr><td>Confirmation sent to</td><td>" + esc(o.email) + "</td></tr>";
       show((o.test ? '<p class="test" style="display:block">TEST ORDER: nothing was charged and nothing will be shipped.</p>' : "") +
         '<div class="icon ok">✓</div><h1>Thanks, your order is in!</h1>' +
