@@ -56,7 +56,7 @@
     },
     "baggy-sweatpants": {
       name: "Baggy Gym Sweatpants", price: 5500, kind: "pants", fit: "Baggy · gym", sizes: ["XS", "S", "M", "L", "XL"],
-      cover: "baggy-sweatpants.jpg", views: ["On a person", "Front", "Back"],
+      cover: "baggy-sweatpants.jpg", views: ["On a person · front", "On two people", "On a person · side", "Logo close-up", "Pocket & logo", "On a person · back", "Women's fit", "Front", "Back"],
       spec: "Heavy 308 g/m² stretch fabric (95% recycled polyester, 5% elastane). Wide leg, relaxed fit, elastic waist with drawstring, side pockets. Logo on the thigh.",
       tip: "Elastic waist with a drawstring. Between two sizes? Take the smaller one and loosen the string. Even baggier? One size up.",
       lean: 0
