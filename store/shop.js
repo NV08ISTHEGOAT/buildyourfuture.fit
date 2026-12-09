@@ -142,7 +142,9 @@
   function add(id, size, qty) {
     var b = load(), line = null;
     b.forEach(function (l) { if (l.id === id && l.size === size) line = l; });
-    var have = line ? line.qty : 0;
+    var have = line ? line.qty : 0, n = left(id, size);
+    if (n !== null && n <= 0) return "Sold out this week. It's back on " + RESTOCK + ".";
+    if (n !== null && have + qty > n) return "Only " + n + " left" + (have ? " and " + have + " " + (have === 1 ? "is" : "are") + " already in your basket." : ".");
     if (have + qty > MAX_EACH) return "Max " + MAX_EACH + " of the same size per order.";
     if (pieces(b) + qty > MAX_PIECES) return "Max " + MAX_PIECES + " pieces per order.";
     if (line) line.qty += qty; else b.push({ id: id, size: size, qty: qty });
@@ -152,7 +154,8 @@
   function setQty(i, qty) {
     var b = load();
     if (!b[i]) return "";
-    var others = pieces(b) - b[i].qty;
+    var others = pieces(b) - b[i].qty, n = left(b[i].id, b[i].size);
+    if (n !== null && qty > b[i].qty && qty > n) return n <= 0 ? "Sold out this week. It's back on " + RESTOCK + "." : "Only " + n + " left.";
     if (qty > MAX_EACH) return "Max " + MAX_EACH + " of the same size per order.";
     if (others + qty > MAX_PIECES) return "Max " + MAX_PIECES + " pieces per order.";
     if (qty < 1) b.splice(i, 1); else b[i].qty = qty;
@@ -160,6 +163,22 @@
     return "";
   }
   function clear() { save([]); }
+
+  // ---------------------------------------------------------------- stock (5 per size, back every Monday)
+  var RESTOCK = "Monday";
+  function left(id, size) {                         // null = not known yet (the server hasn't answered)
+    var p = PRODUCTS[id];
+    return p && p.left && typeof p.left[size] === "number" ? p.left[size] : null;
+  }
+  function leftText(id, size) {                     // "5 of 5 left" · bottles "5 left" · "Sold out · back Monday"
+    var n = left(id, size), p = PRODUCTS[id];
+    if (n === null) return "";
+    if (n <= 0) return "Sold out · back " + RESTOCK;
+    return p.one ? n + " left" : n + " of " + ((p.total && p.total[size]) || n) + " left";
+  }
+  function inBasket(id, size) {
+    return load().reduce(function (t, l) { return t + (l.id === id && l.size === size ? l.qty : 0); }, 0);
+  }
 
   function badge() {
     var n = pieces();
@@ -182,8 +201,12 @@
   function status() {
     if (!statusPromise) statusPromise = call("/v1/shop/status").then(function (s) {
       (s.products || []).forEach(function (p) {          // the server's prices and sizes win
-        if (PRODUCTS[p.id]) { PRODUCTS[p.id].price = p.price; PRODUCTS[p.id].sizes = p.sizes; }
+        if (PRODUCTS[p.id]) {
+          PRODUCTS[p.id].price = p.price; PRODUCTS[p.id].sizes = p.sizes;
+          if (p.left) { PRODUCTS[p.id].left = p.left; PRODUCTS[p.id].total = p.total || {}; }
+        }
       });
+      if (s.restock) RESTOCK = s.restock;
       if (typeof s.shipping === "number") SHIPPING = s.shipping;
       return s;
     });
@@ -206,6 +229,7 @@
     shipping: function () { return SHIPPING; },
     euro: euro, esc: esc, stats: stats, sizeText: sizeText, findSize: findSize, photos: photos, cover: function (id) { return BASE + PRODUCTS[id].cover; },
     load: load, add: add, setQty: setQty, clear: clear, pieces: pieces, badge: badge,
+    left: left, leftText: leftText, inBasket: inBasket, restock: function () { return RESTOCK; },
     status: status, checkout: checkout
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", badge); else badge();

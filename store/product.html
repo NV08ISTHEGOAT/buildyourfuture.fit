@@ -72,6 +72,7 @@
           <p class="tip" id="tip"></p>
         </div>
 
+        <p class="stockline" id="stockline" style="display:none"></p>
         <div class="buyrow">
           <div class="stepper" aria-label="Quantity">
             <button type="button" id="minus" aria-label="One less">−</button><span id="qty">1</span><button type="button" id="plus" aria-label="One more">+</button>
@@ -168,10 +169,13 @@
       box.innerHTML = "";
       p.sizes.forEach(function (s) {
         var st = S.stats(s, p.kind);
+        var n = S.left(id, s), lt = S.leftText(id, s), out = n !== null && n <= 0;
         var b = document.createElement("button");
-        b.type = "button"; b.className = "size" + (s === size ? " sel" : "") + (s === rec ? " rec" : "");
+        b.type = "button"; b.className = "size" + (s === size ? " sel" : "") + (s === rec ? " rec" : "") + (out ? " out" : "");
         b.setAttribute("role", "radio"); b.setAttribute("aria-checked", s === size ? "true" : "false");
-        b.innerHTML = '<span class="letter">' + s + (s === rec ? '<span class="tagrec">YOU</span>' : "") + "</span>" +
+        if (out) b.setAttribute("aria-disabled", "true");
+        b.innerHTML = (lt ? '<span class="left' + (!out && n <= 2 ? " low" : "") + '">' + S.esc(lt) + "</span>" : "") +
+          '<span class="letter">' + s + (s === rec ? '<span class="tagrec">YOU</span>' : "") + "</span>" +
           '<span class="st"><i>Height</i>' + st.height + "<small>" + st.heightFt + "</small></span>" +
           '<span class="st"><i>Weight</i>' + st.weight + "<small>" + st.weightLb + "</small></span>" +
           '<span class="st"><i>' + st.aroundName + "</i>" + st.around + "<small>" + st.aroundIn + "</small></span>";
@@ -180,6 +184,10 @@
       });
     }
     function pick(s) {
+      if (S.left(id, s) === 0) {                     // sold out this week
+        $("msg").textContent = "Size " + s + " is sold out this week. It's back on " + S.restock() + "."; $("msg").classList.add("err");
+        return;
+      }
       size = s; drawSizes(); label();
       $("msg").textContent = ""; $("msg").classList.remove("err");
     }
@@ -209,7 +217,9 @@
       try { localStorage.setItem(BODY, JSON.stringify({ u: unit, hCm: $("hCm").value, wKg: $("wKg").value, hFt: $("hFt").value, hIn: $("hIn").value, wLb: $("wLb").value })); } catch (e) {}
       rec = r.size;
       out.style.display = "block";
-      out.innerHTML = 'Your size: <b class="big">' + r.size + "</b> · " + S.esc(r.why) + " " + S.esc(p.tip);
+      out.innerHTML = 'Your size: <b class="big">' + r.size + "</b> · " + S.esc(r.why) + " " + S.esc(p.tip) +
+        (S.left(id, r.size) === 0 ? " <b>" + r.size + " is sold out this week, it's back on " + S.esc(S.restock()) + ".</b>" : "");
+      if (S.left(id, r.size) === 0) { drawSizes(); return; }
       pick(r.size);
     }
     $("goM").onclick = function () { find(false); };
@@ -227,16 +237,33 @@
     } catch (e) {}
 
     // ---- quantity + Add to basket
+    function maxQty() {                            // max 5 per size per order, and never more than what's left
+      var n = size ? S.left(id, size) : null;
+      return n === null ? S.MAX_EACH : Math.min(S.MAX_EACH, n - S.inBasket(id, size));
+    }
+    function drawStock() {                         // bottles: "5 left" above the Add button
+      var el = $("stockline"), n = p.one ? S.left(id, size) : null, t = p.one ? S.leftText(id, size) : "";
+      el.textContent = t; el.style.display = t ? "" : "none";
+      el.className = "stockline" + (n !== null && n <= 0 ? " out" : n !== null && n <= 2 ? " low" : "");
+    }
     function label() {
-      var add = $("add");
+      var add = $("add"), n = size ? S.left(id, size) : null, mx = maxQty();
+      drawStock();
       if (!open) return;
-      add.disabled = false;
-      add.textContent = size ? "Add to basket · " + S.euro(p.price * qty) : "Choose your size";
-      $("minus").disabled = qty <= 1; $("plus").disabled = qty >= S.MAX_EACH;
+      if (size && n !== null && n <= 0) {
+        add.disabled = true; add.textContent = "Sold out · back " + S.restock();
+      } else if (size && mx <= 0) {
+        add.disabled = true; add.textContent = n !== null && n <= S.MAX_EACH ? "All " + n + " left are in your basket" : "Max " + S.MAX_EACH + " per order are in your basket";
+      } else {
+        if (qty > mx) { qty = Math.max(1, mx); $("qty").textContent = qty; }
+        add.disabled = false;
+        add.textContent = size ? "Add to basket · " + S.euro(p.price * qty) : "Choose your size";
+      }
+      $("minus").disabled = qty <= 1; $("plus").disabled = qty >= Math.max(1, mx);
     }
     $("qty").textContent = qty;
     $("minus").onclick = function () { if (qty > 1) { qty--; $("qty").textContent = qty; label(); } };
-    $("plus").onclick = function () { if (qty < S.MAX_EACH) { qty++; $("qty").textContent = qty; label(); } };
+    $("plus").onclick = function () { if (qty < maxQty()) { qty++; $("qty").textContent = qty; label(); } };
     $("add").onclick = function () {
       var msg = $("msg");
       if (!open) return;
@@ -251,7 +278,8 @@
 
     drawSizes();
     S.status().then(function (s) {
-      showPrice(); drawSizes();
+      if (size && !p.one && S.left(id, size) === 0) size = "";    // picked before we knew it's sold out
+      showPrice(); drawSizes(); drawStock();
       if (!s.open) { $("add").textContent = "Coming soon"; return; }
       open = true;
       if (s.test) $("testNote").style.display = "block";

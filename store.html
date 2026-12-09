@@ -76,6 +76,10 @@
     .sizes button:hover { border-color: #4a5468; }
     .sizes button.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, var(--card2)); }
     .sizes button:disabled { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
+    .sizes span.out { opacity: .35; text-decoration: line-through; }
+    .stock { font-size: 13px; font-weight: 800; color: var(--good); margin-top: 2px; }
+    .stock.low { color: #FBBF24; }
+    .stock.out { color: var(--bad); }
     .buy { margin-top: auto; height: 50px; border-radius: 12px; border: 1px dashed #3a4152; background: transparent; color: var(--muted); font: inherit; font-weight: 800; font-size: 16px; cursor: not-allowed; }
     .buy.live { border: 0; background: var(--grad); color: #fff; cursor: pointer; }
     .buy.live:disabled { opacity: .7; cursor: wait; }
@@ -287,7 +291,19 @@
         var p = S.PRODUCTS[card.dataset.id];
         if (!p) return;
         card.querySelector("[data-price]").textContent = S.euro(p.price);
-        if (!p.one) [].forEach.call(card.querySelectorAll(".sizes span"), function (x) { x.style.opacity = p.sizes.indexOf(x.textContent) === -1 ? ".35" : ""; });
+        if (!p.one) [].forEach.call(card.querySelectorAll(".sizes span"), function (x) {
+          x.style.opacity = p.sizes.indexOf(x.textContent) === -1 ? ".35" : "";
+          x.classList.toggle("out", S.left(card.dataset.id, x.textContent) === 0);   // sold out this week
+          x.title = S.leftText(card.dataset.id, x.textContent);
+        });
+        var sold = p.sizes.length && p.sizes.every(function (z) { return S.left(card.dataset.id, z) === 0; });
+        if (p.one && S.left(card.dataset.id, p.sizes[0]) !== null) {     // bottles: "5 left" above the size
+          var n = S.left(card.dataset.id, p.sizes[0]), el = document.createElement("div");
+          el.className = "stock" + (n <= 0 ? " out" : n <= 2 ? " low" : "");
+          el.textContent = S.leftText(card.dataset.id, p.sizes[0]);
+          card.querySelector(".sizes").before(el);
+        }
+        if (sold) card.querySelector(".buy").textContent = "Sold out · back " + S.restock();
         if (!s.open) card.querySelector(".buy").textContent = "View · coming soon";
       });
       if (s.open) document.getElementById("dropBadge").textContent = "DROP 001 · OUT NOW";

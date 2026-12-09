@@ -57,20 +57,24 @@
           '<a class="btn btn-primary" href="../store.html#collection">See the collection</a></div>';
         return;
       }
-      var sub = 0, n = 0, rows = "";
+      var sub = 0, n = 0, rows = "", over = false;
       b.forEach(function (l, i) {
-        var p = S.PRODUCTS[l.id], lp = p.price * l.qty;
+        var p = S.PRODUCTS[l.id], lp = p.price * l.qty, left = S.left(l.id, l.size);
         sub += lp; n += l.qty;
+        var tooMany = left !== null && l.qty > left;
+        if (tooMany) over = true;
+        var stock = left === null ? "" : '<br><span style="font-weight:800;color:var(--' + (tooMany ? "bad" : "good") + ')">' +
+          (left <= 0 ? "Sold out this week · back " + S.esc(S.restock()) + ". Remove it to pay." : tooMany ? "Only " + left + " left: lower the number." : S.esc(S.leftText(l.id, l.size))) + "</span>";
         var st = S.stats(l.size, p.kind);
         rows += '<div class="line">' +
           '<a href="product.html?p=' + encodeURIComponent(l.id) + '"><img alt="" src="' + S.photos(l.id)[0].src + '" onerror="this.onerror=null;this.src=\'' + S.cover(l.id) + '\'"></a>' +
           '<div><h3><a href="product.html?p=' + encodeURIComponent(l.id) + '">' + S.esc(p.name) + "</a></h3>" +
           '<div class="meta">' + (st ? 'Size <b style="color:var(--text)">' + l.size + "</b> · " + st.height + " · " + st.heightFt
-            : S.esc(p.one) + (p.from === "US" ? " · made in the US, about 15 – 20 days" : "")) + "<br>" + S.euro(p.price) + " each</div>" +
+            : S.esc(p.one) + (p.from === "US" ? " · made in the US, about 15 – 20 days" : "")) + "<br>" + S.euro(p.price) + " each" + stock + "</div>" +
           '<button class="remove" type="button" data-rm="' + i + '">Remove</button></div>' +
           '<div class="right"><span class="lp">' + S.euro(lp) + "</span>" +
           '<div class="stepper"><button type="button" data-q="' + i + '" data-d="-1" aria-label="One less">−</button><span>' + l.qty + "</span>" +
-          '<button type="button" data-q="' + i + '" data-d="1" aria-label="One more"' + (l.qty >= S.MAX_EACH || S.pieces(b) >= S.MAX_PIECES ? " disabled" : "") + ">+</button></div></div>" +
+          '<button type="button" data-q="' + i + '" data-d="1" aria-label="One more"' + (l.qty >= S.MAX_EACH || S.pieces(b) >= S.MAX_PIECES || (left !== null && l.qty >= left) ? " disabled" : "") + ">+</button></div></div>" +
           "</div>";
       });
       var ship = S.shipping() * n;
@@ -79,8 +83,8 @@
         '<div class="sumrow"><span>' + n + (n === 1 ? " piece" : " pieces") + "</span><span>" + S.euro(sub) + "</span></div>" +
         '<div class="sumrow"><span>Shipping · EU + UK</span><span>' + (ship ? S.euro(ship) : "Free") + "</span></div>" +
         '<div class="sumrow total"><span>Total</span><span>' + S.euro(sub + ship) + "</span></div>" +
-        '<button class="paybtn' + (open ? "" : " off") + '" id="pay" type="button"' + (open ? "" : " disabled") + ">" +
-        (open ? "🔒 Pay securely · " + S.euro(sub + ship) : checked ? "Coming soon" : "Loading…") + "</button>" +
+        '<button class="paybtn' + (open && !over ? "" : " off") + '" id="pay" type="button"' + (open && !over ? "" : " disabled") + ">" +
+        (open && over ? "Some pieces are sold out" : open ? "🔒 Pay securely · " + S.euro(sub + ship) : checked ? "Coming soon" : "Loading…") + "</button>" +
         '<p class="msg' + (note ? " err" : "") + '" id="msg" aria-live="polite">' + S.esc(note) + "</p>" +
         '<p class="payicons">Card · PayPal · iDEAL · Apple Pay · Google Pay<br>You enter your address and pay on a secure Stripe page.</p>' +
         '<p class="payicons">Made to order: printed in 2 – 5 working days, delivered in about 4 – 7 days. 14-day returns.</p>' +
@@ -98,7 +102,7 @@
       });
       var pay = document.getElementById("pay");
       pay.onclick = function () {
-        if (!open) return;
+        if (!open || over) return;
         pay.disabled = true; pay.textContent = "Opening the payment page…";
         S.checkout().then(function (j) {
           if (j.url) { location.href = j.url; return; }
