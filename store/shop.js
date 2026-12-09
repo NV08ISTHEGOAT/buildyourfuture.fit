@@ -60,19 +60,35 @@
       spec: "Heavy 308 g/m² stretch fabric (95% recycled polyester, 5% elastane). Wide leg, relaxed fit, elastic waist with drawstring, side pockets. Logo on the thigh.",
       tip: "Elastic waist with a drawstring. Between two sizes? Take the smaller one and loosen the string. Even baggier? One size up.",
       lean: 0
+    },
+    // One-size pieces: size "ONE", no size finder. one = what shows instead of a size.
+    "steel-tumbler": {
+      name: "Steel Tumbler", price: 3200, kind: "bottle", fit: "600 ml · metal straw", sizes: ["ONE"], one: "600 ml",
+      cover: "steel-tumbler.jpg", views: ["On a person", "In your hand", "On the table", "Front", "Front · lid off", "Lying down", "Lid & straw", "Side", "Back"],
+      spec: "Black stainless steel tumbler, 600 ml (20 oz), 7.9 × 21.4 cm. Lid and metal straw included. Logo printed on the front. Hand-wash only.",
+      tip: "", lean: 0
+    },
+    "camelbak-bottle": {
+      name: "CamelBak Bottle", price: 4500, kind: "bottle", fit: "CamelBak Thrive · 750 ml", sizes: ["ONE"], one: "750 ml", from: "US",
+      cover: "camelbak-bottle.jpg", views: ["In your hand", "At the gym", "Outside", "Front", "Lying down", "Cap & handle", "On your desk", "Side", "Back"],
+      spec: "CamelBak Thrive flip-straw bottle, 739 ml (25 oz), charcoal. BPA-free Tritan Renew (50% recycled), leak-proof cap with a bite valve and a carry handle. Logo printed on the front.",
+      tip: "", lean: 0
     }
   };
 
   // ---------------------------------------------------------------- helpers
   function euro(c) { return "€" + (c % 100 ? (c / 100).toFixed(2) : String(c / 100)); }
   function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+  // "size M", or "600 ml" for one-size pieces
+  function sizeText(id, size) { var p = PRODUCTS[id]; return p && p.one ? p.one : "size " + size; }
   function cm(inches) { return Math.round(inches * 2.54); }
   function kg(lb) { return Math.round(lb * 0.4536); }
   function ft(inches) { return Math.floor(inches / 12) + "'" + (inches % 12) + '"'; }
 
-  // "170–180 cm · 5'7"–5'11"" etc.
+  // "170–180 cm · 5'7"–5'11"" etc. (null for one-size pieces)
   function stats(size, kind) {
     var c = CHART[size];
+    if (!c) return null;
     var around = kind === "pants" ? c.waist : c.chest;
     return {
       height: cm(c.h[0]) + "–" + cm(c.h[1]) + " cm", heightFt: ft(c.h[0]) + "–" + ft(c.h[1]),
@@ -181,14 +197,14 @@
   function photos(id) {
     var p = PRODUCTS[id], out = [];
     p.views.forEach(function (label, i) { out.push({ src: BASE + "products/" + id + "/" + (i + 1) + ".jpg", label: label }); });
-    out.push({ src: BASE + p.cover, label: "Concept photo" });
+    if (!p.one) out.push({ src: BASE + p.cover, label: "Concept photo" });
     return out;
   }
 
   window.Shop = {
     API: API, PRODUCTS: PRODUCTS, CHART: CHART, MAX_PIECES: MAX_PIECES, MAX_EACH: MAX_EACH,
     shipping: function () { return SHIPPING; },
-    euro: euro, esc: esc, stats: stats, findSize: findSize, photos: photos, cover: function (id) { return BASE + PRODUCTS[id].cover; },
+    euro: euro, esc: esc, stats: stats, sizeText: sizeText, findSize: findSize, photos: photos, cover: function (id) { return BASE + PRODUCTS[id].cover; },
     load: load, add: add, setQty: setQty, clear: clear, pieces: pieces, badge: badge,
     status: status, checkout: checkout
   };

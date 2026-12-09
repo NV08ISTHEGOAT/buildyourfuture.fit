@@ -77,7 +77,7 @@
       if (o.order) rows += "<tr><td>Order number</td><td><b>" + esc(o.order) + "</b></td></tr>";
       var items = o.items && o.items.length ? o.items : [{ name: o.product, size: o.size, qty: o.qty }];
       items.forEach(function (it, i) {
-        rows += "<tr><td>" + (i ? "" : items.length > 1 ? "Items" : "Item") + "</td><td>" + esc(it.name) + " · size " + esc(it.size) + (it.qty > 1 ? " · " + it.qty + " pieces" : "") + "</td></tr>";
+        rows += "<tr><td>" + (i ? "" : items.length > 1 ? "Items" : "Item") + "</td><td>" + esc(it.name) + (it.size === "ONE" ? "" : " · size " + esc(it.size)) + (it.qty > 1 ? " · " + it.qty + " pieces" : "") + "</td></tr>";
       });
       if (window.Shop) window.Shop.clear();      // paid: empty the basket
       rows += "<tr><td>Paid</td><td>" + euro(o.total) + " (incl. shipping)</td></tr>";

@@ -66,7 +66,7 @@
           <p class="result" id="result" aria-live="polite"></p>
         </div>
 
-        <div class="block">
+        <div class="block" id="sizeBlock">
           <h2>Choose your size <a href="../store.html#sizes">Size guide</a></h2>
           <div class="sizes" id="sizes" role="radiogroup" aria-label="Size"></div>
           <p class="tip" id="tip"></p>
@@ -87,8 +87,8 @@
 
         <div class="block">
           <ul class="facts">
-            <li>Made to order in Europe: printed in 2 – 5 working days</li>
-            <li>Delivery in about 4 – 7 days, tracking link by email</li>
+            <li id="made">Made to order in Europe: printed in 2 – 5 working days</li>
+            <li id="delivery">Delivery in about 4 – 7 days, tracking link by email</li>
             <li>+€6 shipping per piece · EU + UK</li>
             <li>14-day returns · misprints replaced free · <a href="../shipping-returns.html" style="color:var(--accent)">Shipping &amp; returns</a></li>
             <li>Card, PayPal, iDEAL, Apple Pay, Google Pay</li>
@@ -123,6 +123,14 @@
     $("tip").textContent = p.tip;
     function showPrice() { $("price").textContent = S.euro(p.price); }
     showPrice();
+    if (p.one) {                                   // one-size piece (bottle): no size finder, no size picker
+      size = p.sizes[0];
+      $("finder").style.display = "none"; $("sizeBlock").style.display = "none";
+      if (p.from === "US") {
+        $("made").textContent = "Made to order in the US: printed in 2 – 5 working days";
+        $("delivery").textContent = "Delivery in about 15 – 20 days in total, tracking link by email";
+      }
+    }
 
     // ---- photos: swipe on phones, arrows + thumbnails on computers
     var shots = S.photos(id), slides = $("slides"), thumbs = $("thumbs");
@@ -155,6 +163,7 @@
 
     // ---- sizes with their numbers (cm + feet, kg + lb, chest/waist)
     function drawSizes() {
+      if (p.one) return;
       var box = $("sizes");
       box.innerHTML = "";
       p.sizes.forEach(function (s) {
@@ -185,6 +194,7 @@
     }
     [].forEach.call(document.querySelectorAll(".units button"), function (b) { b.onclick = function () { setUnit(b.dataset.u); }; });
     function find(silent) {
+      if (p.one) return;
       var hIn, wLb;
       if (unit === "metric") {
         hIn = parseFloat($("hCm").value) / 2.54; wLb = parseFloat($("wKg").value) / 0.4536;
@@ -234,7 +244,7 @@
       var err = S.add(id, size, qty);
       if (err) { msg.textContent = err; msg.classList.add("err"); return; }
       msg.textContent = ""; msg.classList.remove("err");
-      $("addedText").textContent = "Added: " + p.name + " · size " + size + (qty > 1 ? " · " + qty + " pieces" : "") + ". Basket: " + S.pieces() + (S.pieces() === 1 ? " piece" : " pieces") + ".";
+      $("addedText").textContent = "Added: " + p.name + " · " + S.sizeText(id, size) + (qty > 1 ? " · " + qty + " pieces" : "") + ". Basket: " + S.pieces() + (S.pieces() === 1 ? " piece" : " pieces") + ".";
       $("added").classList.add("show");
       qty = 1; $("qty").textContent = qty; label();
     };

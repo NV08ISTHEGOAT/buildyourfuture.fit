@@ -65,7 +65,8 @@
         rows += '<div class="line">' +
           '<a href="product.html?p=' + encodeURIComponent(l.id) + '"><img alt="" src="' + S.photos(l.id)[0].src + '" onerror="this.onerror=null;this.src=\'' + S.cover(l.id) + '\'"></a>' +
           '<div><h3><a href="product.html?p=' + encodeURIComponent(l.id) + '">' + S.esc(p.name) + "</a></h3>" +
-          '<div class="meta">Size <b style="color:var(--text)">' + l.size + "</b> · " + st.height + " · " + st.heightFt + "<br>" + S.euro(p.price) + " each</div>" +
+          '<div class="meta">' + (st ? 'Size <b style="color:var(--text)">' + l.size + "</b> · " + st.height + " · " + st.heightFt
+            : S.esc(p.one) + (p.from === "US" ? " · made in the US, about 15 – 20 days" : "")) + "<br>" + S.euro(p.price) + " each</div>" +
           '<button class="remove" type="button" data-rm="' + i + '">Remove</button></div>' +
           '<div class="right"><span class="lp">' + S.euro(lp) + "</span>" +
           '<div class="stepper"><button type="button" data-q="' + i + '" data-d="-1" aria-label="One less">−</button><span>' + l.qty + "</span>" +
