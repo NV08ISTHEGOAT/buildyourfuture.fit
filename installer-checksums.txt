@@ -1,5 +1,5 @@
 Build Your Future Installer - SHA-256 checksums
 
-1eb5a73bce9354e5c5c497c63404dbb0a9d751797dddec4d33073e3caa10770f  BuildYourFutureInstaller.exe (the download: one file, the signing engine is inside it)
+7a71cf24f77f7dbb842ae9795c2e9adb6c0ce88f3d030eb563685fd28bd6e356  BuildYourFutureInstaller.exe (the download: one file, the signing engine is inside it)
 94664749fbbceb9a16bf89583f473dafb9b35c8d058a9d8665dc963b3453c6fc  engine/plumesign.exe (Impactor v2.7.3, same file as github.com/claration/impactor/releases/tag/v2.7.3; the installer puts it in %LOCALAPPDATA%\BuildYourFutureInstaller\engine the first time it starts)
-bdae3a35b52692598a0242b8f0f6dec93d0b2367ef7b44e72ecc38c159cbb5d3  BuildYourFutureInstaller.zip (the older zip download: the same one-file installer + a README, in a folder)
+8cf9c0990f0641e13a08f96ca422033fd54dca548450fc7ab43ec0ae6da83b5a  BuildYourFutureInstaller.zip (the older zip download: the same one-file installer + a README, in a folder)
