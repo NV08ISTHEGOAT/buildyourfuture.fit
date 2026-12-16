@@ -20,16 +20,16 @@
 
   var PRODUCTS = {
     "oversized-hoodie": {
-      name: "Oversized Hoodie", price: 5500, kind: "top", fit: "Relaxed fit · heavyweight", sizes: ["S", "M", "L", "XL"],
+      name: "Oversized Hoodie", price: 5000, kind: "top", fit: "Relaxed fit · heavyweight", sizes: ["S", "M", "L", "XL"],
       cover: "oversized-hoodie.jpg", views: VIEWS,
-      spec: "100% organic combed ring-spun cotton, heavy 350 g/m². Roomy relaxed fit, kangaroo pocket, 2×2 ribbed cuffs and hem. Logo on the chest.",
+      spec: "Heavyweight 339 g/m² fleece (60% combed ring-spun cotton, 40% polyester), brushed soft inside. Roomy fit, double-layer hood, front pocket. Logo on the chest.",
       tip: "Roomy on purpose: your normal size already fits loose. Want the extra-baggy look? Take one size up.",
       lean: 0
     },
     "hoodie": {
-      name: "Hoodie", price: 4000, kind: "top", fit: "Regular fit", sizes: ["XS", "S", "M", "L", "XL"],
+      name: "Hoodie", price: 3500, kind: "top", fit: "Regular fit", sizes: ["S", "M", "L", "XL"],
       cover: "regular-hoodie.jpg", views: VIEWS,
-      spec: "288 g/m² fleece with a soft 100% cotton face. 3-panel hood, flat drawstrings, front pouch pocket. Logo on the chest.",
+      spec: "Heavy 271 g/m² fleece (50% cotton, 50% polyester), soft and low-pilling. Double-lined hood with drawstring, front pouch pocket. Logo on the chest.",
       tip: "A bit closer to the body. Between two sizes? Take the bigger one.",
       lean: 1
     },
@@ -41,29 +41,29 @@
       lean: 0
     },
     "tee": {
-      name: "Tee", price: 3000, kind: "top", fit: "Regular fit", sizes: ["XS", "S", "M", "L", "XL"],
+      name: "Tee", price: 2500, kind: "top", fit: "Regular fit", sizes: ["XS", "S", "M", "L", "XL"],
       cover: "regular-tee.jpg", views: VIEWS,
       spec: "100% organic ring-spun cotton, 180 g/m² (GOTS certified). Soft, light, your everyday tee.",
       tip: "Regular fit. Between two sizes? Take the bigger one.",
       lean: 1
     },
     "compression-tee": {
-      name: "Compression Tee", price: 5000, kind: "top", fit: "Compression fit", sizes: ["XS", "S", "M", "L", "XL"],
+      name: "Compression Tee", price: 4900, kind: "top", fit: "Compression fit", sizes: ["XS", "S", "M", "L", "XL"],
       cover: "compression-tee.jpg", views: VIEWS.slice(0, 4),
       spec: "88% recycled polyester, 12% elastane, 230 g/m². Stretchy, sweat-wicking, UPF 50+. Short sleeves.",
       tip: "Tight like a second skin. Between two sizes or very muscular? Size up.",
       lean: 1
     },
     "baggy-sweatpants": {
-      name: "Baggy Gym Sweatpants", price: 6000, kind: "pants", fit: "Baggy · gym", sizes: ["XS", "S", "M", "L", "XL"],
+      name: "Baggy Gym Sweatpants", price: 4800, kind: "pants", fit: "Baggy · gym", sizes: ["XS", "S", "M", "L", "XL"],
       cover: "baggy-sweatpants.jpg", views: ["On a person · front", "On two people", "On a person · side", "Logo close-up", "Pocket & logo", "On a person · back", "Women's fit", "Front", "Back"],
-      spec: "Heavy 308 g/m² stretch fabric (95% recycled polyester, 5% elastane). Wide leg, relaxed fit, elastic waist with drawstring, side pockets. Logo on the thigh.",
+      spec: "240 g/m² smooth stretch jersey (93% polyester, 7% elastane). Wide leg, relaxed fit, elastic waist with drawstring, side pockets. Logo on the thigh.",
       tip: "Elastic waist with a drawstring. Between two sizes? Take the smaller one and loosen the string. Even baggier? One size up.",
       lean: 0
     },
     // One-size pieces: size "ONE", no size finder. one = what shows instead of a size.
     "steel-tumbler": {
-      name: "Steel Tumbler", price: 4000, kind: "bottle", fit: "600 ml · metal straw", sizes: ["ONE"], one: "600 ml",
+      name: "Steel Tumbler", price: 3500, kind: "bottle", fit: "600 ml · metal straw", sizes: ["ONE"], one: "600 ml",
       cover: "steel-tumbler.jpg", views: ["On a person", "In your hand", "On the table", "Front", "Front · lid off", "Lying down", "Lid & straw", "Side", "Back"],
       spec: "Black stainless steel tumbler, 600 ml (20 oz), 7.9 × 21.4 cm. Lid and metal straw included. Logo printed on the front. Hand-wash only.",
       tip: "", lean: 0
