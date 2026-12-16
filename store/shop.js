@@ -47,6 +47,20 @@
       tip: "Regular fit. Between two sizes? Take the bigger one.",
       lean: 1
     },
+    "bolt-heavyweight-tee": {
+      name: "Bolt Heavyweight Tee", price: 4000, kind: "top", fit: "Oversized · heavyweight", sizes: ["XS", "S", "M", "L", "XL"],
+      cover: "bolt-heavyweight-tee.jpg", views: VIEWS.slice(0, 4),
+      spec: "100% cotton, 240 g/m². Garment-dyed faded black, pre-shrunk. Boxy fit, dropped shoulders. White bolt logo small on the left chest.",
+      tip: "Boxy and oversized: take your normal size.",
+      lean: 0
+    },
+    "bolt-tee": {
+      name: "Bolt Tee", price: 2500, kind: "top", fit: "Regular fit", sizes: ["XS", "S", "M", "L", "XL"],
+      cover: "bolt-tee.jpg", views: VIEWS,
+      spec: "100% organic ring-spun cotton, 180 g/m² (GOTS certified). Soft, light, everyday tee. White bolt logo small on the left chest.",
+      tip: "Regular fit. Between two sizes? Take the bigger one.",
+      lean: 1
+    },
     "compression-tee": {
       name: "Compression Tee", price: 4900, kind: "top", fit: "Compression fit", sizes: ["XS", "S", "M", "L", "XL"],
       cover: "compression-tee.jpg", views: VIEWS.slice(0, 4),
