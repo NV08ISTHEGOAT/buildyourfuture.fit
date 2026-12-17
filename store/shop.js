@@ -161,6 +161,12 @@
       lean: 0
     },
     // One-size pieces: size "ONE", no size finder. one = what shows instead of a size.
+    "gym-bag": {
+      name: "Gym Bag", price: 7500, kind: "bag", fit: "30 litres · water-resistant", sizes: ["ONE"], one: "30 L",
+      cover: "gym-bag.jpg", views: ["Front", "From the side", "Other side", "From above", "Back"], noConcept: true,
+      spec: "All black gym bag, 30 litres. Sturdy water-resistant polyester (305 g/m²), padded handles, a shoulder strap, a pocket on the end and an inside pocket for your phone and keys. Logo on the front and on the end pocket. Made in Europe.",
+      tip: "", lean: 0
+    },
     "steel-tumbler": {
       name: "Steel Tumbler", price: 3500, kind: "bottle", fit: "600 ml · metal straw", sizes: ["ONE"], one: "600 ml",
       cover: "steel-tumbler.jpg", views: ["On a person", "In your hand", "On the table", "Front", "Front · lid off", "Lying down", "Lid & straw", "Side", "Back"],
