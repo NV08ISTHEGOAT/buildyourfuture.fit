@@ -78,84 +78,84 @@
     // Sportswear line (2026-12-17): men's + women's, all black.
     "long-sleeve-compression": {
       name: "Long Sleeve Compression Shirt", price: 5200, kind: "top", fit: "Compression fit · long sleeves", sizes: ["XS", "S", "M", "L", "XL"],
-      cover: "long-sleeve-compression.jpg", views: ["Front", "Back", "Left side", "Right side"],
+      cover: "long-sleeve-compression.jpg", views: ["Front", "Back", "Left side", "Right side"], noConcept: true,
       spec: "84% polyester, 16% elastane, 230 g/m². Tight second-skin fit, stretchy and quick-drying, black flatlock seams. Logo on the chest.",
       tip: "Tight like a second skin. Between two sizes or very muscular? Size up.",
       lean: 1
     },
     "heavyweight-long-sleeve": {
       name: "Heavyweight Long Sleeve", price: 3500, kind: "top", fit: "Relaxed fit · heavyweight", sizes: ["S", "M", "L", "XL"],
-      cover: "heavyweight-long-sleeve.jpg", views: ["Front", "Left", "Right"],
+      cover: "heavyweight-long-sleeve.jpg", views: ["Front", "Left", "Right"], noConcept: true,
       spec: "100% cotton heavyweight jersey (AS Colour 5081). Thick and soft, relaxed fit, ribbed cuffs. Logo on the chest.",
       tip: "Relaxed fit: take your normal size.",
       lean: 0
     },
     "performance-tank": {
       name: "Performance Tank", price: 3800, kind: "top", fit: "Relaxed fit · stretch", sizes: ["XS", "S", "M", "L", "XL"],
-      cover: "performance-tank.jpg", views: ["Front", "Left front", "Right front", "Back"],
+      cover: "performance-tank.jpg", views: ["Front", "Left front", "Right front", "Back"], noConcept: true,
       spec: "93% polyester, 7% elastane, 240 g/m². Smooth two-way stretch, relaxed fit, made in the EU. Logo on the chest.",
       tip: "Relaxed fit: take your normal size.",
       lean: 1
     },
     "cotton-tank": {
       name: "Cotton Tank", price: 2500, kind: "top", fit: "Loose fit · unisex", sizes: ["XS", "S", "M", "L", "XL"],
-      cover: "cotton-tank.jpg", views: ["On a person", "Front", "Front · flat", "Back"],
+      cover: "cotton-tank.jpg", views: ["On a person", "Front", "Front · flat", "Back"], noConcept: true,
       spec: "100% combed ring-spun cotton, 142 g/m² (Bella+Canvas 3480). Light, soft and loose. Logo on the chest.",
       tip: "Unisex loose fit: take your normal size.",
       lean: 0
     },
     "women-long-sleeve-compression": {
       name: "Women's Long Sleeve Compression Top", price: 5200, kind: "top", fit: "Compression fit · women's cut", sizes: ["XS", "S", "M", "L", "XL"],
-      cover: "women-long-sleeve-compression.jpg", views: ["Front", "Back", "Left side", "Right side"],
+      cover: "women-long-sleeve-compression.jpg", views: ["Front", "Back", "Left side", "Right side"], noConcept: true,
       spec: "84% polyester, 16% elastane, 230 g/m². Fitted women's cut, stretchy and quick-drying, black seams. Logo on the chest.",
       tip: "Women's cut, tight fit. Between two sizes? Take the bigger one.",
       lean: 1
     },
     "long-sleeve-crop-top": {
       name: "Long Sleeve Crop Top", price: 4800, kind: "top", fit: "Cropped · fitted", sizes: ["XS", "S", "M", "L", "XL"],
-      cover: "long-sleeve-crop-top.jpg", views: ["On a person · front", "Front", "On a person · side", "Logo close-up", "On a person · back", "Back", "On a person · back 2"],
+      cover: "long-sleeve-crop-top.jpg", views: ["On a person · front", "Front", "On a person · side", "Logo close-up", "On a person · back", "Back", "On a person · back 2"], noConcept: true,
       spec: "88% recycled polyester, 12% elastane. Cropped, fitted and stretchy with long sleeves. Logo on the chest.",
       tip: "Fitted and cropped. Between two sizes? Take the bigger one.",
       lean: 1
     },
     "women-fitted-tank": {
       name: "Women's Fitted Tank", price: 3400, kind: "top", fit: "Fitted · compression feel", sizes: ["XS", "S", "M", "L", "XL"],
-      cover: "women-fitted-tank.jpg", views: ["Front", "Back", "Left front", "Right front"],
+      cover: "women-fitted-tank.jpg", views: ["Front", "Back", "Left front", "Right front"], noConcept: true,
       spec: "84% polyester, 16% elastane, 230 g/m². Fitted, stretchy tank that stays in place when you train. Logo on the chest.",
       tip: "Close to the body. Between two sizes? Take the bigger one.",
       lean: 1
     },
     "fitted-crop-top": {
       name: "Fitted Crop Top", price: 3200, kind: "top", fit: "Cropped · body-hugging", sizes: ["XS", "S", "M", "L", "XL"],
-      cover: "fitted-crop-top.jpg", views: ["Front", "Back", "Left front", "Right front"],
+      cover: "fitted-crop-top.jpg", views: ["Front", "Back", "Left front", "Right front"], noConcept: true,
       spec: "84% polyester, 16% elastane, 230 g/m². Body-hugging cropped tank, stretchy and quick-drying. Logo on the chest.",
       tip: "Body-hugging. Between two sizes? Take the bigger one.",
       lean: 1
     },
     "sports-bra": {
       name: "Sports Bra", price: 4200, kind: "top", fit: "Supportive · racerback", sizes: ["XS", "S", "M", "L", "XL"],
-      cover: "sports-bra.jpg", views: ["Front", "Front · close", "Back", "Back · close"],
+      cover: "sports-bra.jpg", views: ["Front", "Front · close", "Back", "Back · close"], noConcept: true,
       spec: "84% polyester, 16% elastane, 230 g/m². Double layer, racerback, wide elastic band under the chest. Logo on the front.",
       tip: "Snug on purpose. Between two sizes? Take the bigger one.",
       lean: 1
     },
     "pocket-leggings": {
       name: "Leggings with Pockets", price: 5000, kind: "pants", fit: "High waist · mild compression", sizes: ["XS", "S", "M", "L", "XL"],
-      cover: "pocket-leggings.jpg", views: ["Right side", "Right back", "Left side", "Left back", "Pocket close-up", "Front", "Back"],
+      cover: "pocket-leggings.jpg", views: ["Right side", "Right back", "Left side", "Left back", "Pocket close-up", "Front", "Back"], noConcept: true,
       spec: "74% recycled polyester, 26% elastane, 250 g/m². High waist, mild compression, a phone pocket on each side. Logo on the right hip.",
       tip: "High waist, snug fit. Between two sizes? Take the smaller one for more hold.",
       lean: 0
     },
     "biker-shorts": {
       name: "Biker Shorts", price: 4000, kind: "pants", fit: "High waist · fitted", sizes: ["XS", "S", "M", "L", "XL"],
-      cover: "biker-shorts.jpg", views: ["Left side", "Right side", "Close-up", "Front", "Front 2", "Back", "Left back"],
+      cover: "biker-shorts.jpg", views: ["Left side", "Right side", "Close-up", "Front", "Front 2", "Back", "Left back"], noConcept: true,
       spec: "84% polyester, 16% elastane, 230 g/m². High-waisted, fitted mid-thigh shorts. Logo on the left thigh.",
       tip: "Snug fit. Between two sizes? Take the smaller one for more hold.",
       lean: 0
     },
     "cropped-racerback-tank": {
       name: "Cropped Racerback Tank", price: 2400, kind: "top", fit: "Loose · cropped", sizes: ["S", "M", "L", "XL"],
-      cover: "cropped-racerback-tank.jpg", views: ["Front", "Back"],
+      cover: "cropped-racerback-tank.jpg", views: ["Front", "Back"], noConcept: true,
       spec: "Soft cotton blend (Bella+Canvas 6682), loose cropped racerback. Logo on the chest.",
       tip: "Loose fit: take your normal size.",
       lean: 0
@@ -326,7 +326,7 @@
   function photos(id) {
     var p = PRODUCTS[id], out = [];
     p.views.forEach(function (label, i) { out.push({ src: BASE + "products/" + id + "/" + (i + 1) + ".jpg", label: label }); });
-    if (!p.one) out.push({ src: BASE + p.cover, label: "Concept photo" });
+    if (!p.one && !p.noConcept) out.push({ src: BASE + p.cover, label: "Concept photo" });
     return out;
   }
 
