@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Store · Exvale Club</title>
-  <meta name="description" content="Build Your Future merch, Drop 001: oversized and regular hoodies, heavyweight and regular tees, a compression tee, baggy gym sweatpants and gym bottles. Made to order, shipped to the EU and UK.">
+  <meta name="description" content="Build Your Future gym wear for men and women: hoodies, tees, compression shirts, tanks, crop tops, a sports bra, leggings, biker shorts, baggy gym sweatpants and a gym bottle. Made to order, free shipping to the EU and UK.">
   <meta name="copyright" content="© 2026 Build Your Future. All rights reserved.">
   <meta name="theme-color" content="#0E1117">
   <meta property="og:title" content="Build Your Future · Store">
@@ -127,6 +127,37 @@
     .q b { display: block; margin-bottom: 6px; }
     .q span { color: #C9D0DC; font-size: 15px; }
 
+    .shoptabs { position: sticky; top: 80px; z-index: 15; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding: 12px 0; }
+    @media (max-width: 640px) { .shoptabs { top: 66px; } }
+    .shoptabs .testnote { margin-bottom: 10px; }
+    .tabs { display: flex; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 5px; width: max-content; max-width: 100%; }
+    .tabs a { padding: 10px 26px; border-radius: 10px; font-weight: 800; font-size: 16px; color: var(--muted); transition: color .15s, background .15s; }
+    .tabs a:hover { color: var(--text); }
+    .tabs a.on { background: var(--grad); color: #fff; }
+    @media (max-width: 420px) { .tabs { width: 100%; } .tabs a { flex: 1; text-align: center; padding: 10px 8px; } }
+    .tabpanel[hidden] { display: none; }
+    .tabpanel { scroll-margin-top: 150px; }
+    @media (max-width: 640px) { .tabpanel { scroll-margin-top: 136px; } }
+
+    .finder { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+    .finder .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+    .finder label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+    .finder input { width: 130px; height: 50px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); padding: 0 14px; font: inherit; font-size: 17px; }
+    .finder input:focus { outline: none; border-color: var(--accent); }
+    .finder .units { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 4px; height: 50px; }
+    .finder .units button { border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 800; font-size: 14px; padding: 0 14px; border-radius: 9px; cursor: pointer; }
+    .finder .units button.on { background: var(--grad); color: #fff; }
+    .finder .ft { display: none; } .finder.us .ft { display: grid; } .finder.us .cm { display: none; }
+    .finder .hint { color: var(--muted); font-size: 14px; margin-top: 14px; }
+    .fits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    @media (max-width: 900px) { .fits { grid-template-columns: 1fr; } }
+    .fits h3 { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .fits a { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 9px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--card2); margin-bottom: 6px; font-size: 15px; }
+    .fits a:hover { border-color: var(--accent); }
+    .fits a b { min-width: 42px; text-align: center; border-radius: 8px; padding: 2px 8px; background: var(--grad); color: #fff; font-size: 14px; }
+    .fits a small { display: block; color: var(--muted); font-size: 12.5px; }
+    details.charts { margin-top: 18px; } details.charts summary { cursor: pointer; color: var(--accent); font-weight: 700; margin-bottom: 14px; }
+
     footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
     footer .wrap { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
     footer a { color: var(--accent); }
@@ -141,9 +172,7 @@
       </a>
       <nav class="nav">
         <a href="index.html#how">How it works</a>
-        <a href="index.html#features">Features</a>
         <a href="store.html" class="on">Store</a>
-        <a href="index.html#download" class="cta-mini">Get the app</a>
         <a href="store/basket.html" class="basket-link" aria-label="Basket">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
           <span class="count" data-basket-count style="display:none">0</span>
@@ -158,16 +187,18 @@
         <div>
           <span class="drop" id="dropBadge">DROP 001 · COMING SOON</span>
           <h1>Wear the work.</h1>
-          <p class="lead">Heavyweight hoodies, tees, a compression tee and baggy gym sweatpants that stack over your shoes. Clean black, the Build Your Future logo on the chest. Made for people who show up every day.</p>
+          <p class="lead">Heavyweight hoodies and tees, compression wear, tanks, leggings and baggy gym sweatpants, for men and women. Clean black, the Build Your Future logo. Made for people who show up every day.</p>
           <div class="facts">
-            <span class="fact">From €30</span>
+            <span class="fact">From €24</span>
             <span class="fact">Sizes XS – XL</span>
             <span class="fact">Made to order in Europe</span>
             <span class="fact">Free shipping · EU + UK</span>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn btn-primary" href="#collection">See the collection</a>
-            <a class="btn btn-secondary" href="#sizes">Size guide</a>
+            <a class="btn btn-secondary" href="#men">Men</a>
+            <a class="btn btn-secondary" href="#women">Women</a>
+            <a class="btn btn-secondary" href="#sizes">Find my size</a>
           </div>
         </div>
         <div class="lookbook">
@@ -177,12 +208,22 @@
       </div>
     </div>
 
-    <section id="collection">
+    <div class="shoptabs" id="shop">
+      <div class="wrap">
+        <p class="testnote" id="testNote">TEST MODE: payments are fake. Pay with Stripe's test card 4242 4242 4242 4242, any future date, any CVC. Nothing is printed or shipped.</p>
+        <div class="tabs" role="tablist" aria-label="Shop">
+          <a role="tab" href="#collection" data-tab="collection">Collection</a>
+          <a role="tab" href="#men" data-tab="men">Men</a>
+          <a role="tab" href="#women" data-tab="women">Women</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="collection" class="tabpanel">
       <div class="wrap">
         <p class="label">The collection</p>
-        <h2>Eight pieces. Built to last.</h2>
-        <p class="intro">Every piece is printed when you order it, so nothing goes to waste. Tap a piece to see it from every side, find your size, add it to your basket and pay for everything at once.</p>
-        <p class="testnote" id="testNote">TEST MODE: payments are fake. Pay with Stripe's test card 4242 4242 4242 4242, any future date, any CVC. Nothing is printed or shipped.</p>
+        <h2>The essentials. Built to last.</h2>
+        <p class="intro">Hoodies, tees, compression, sweatpants and a gym bottle for everyone. Every piece is printed when you order it, so nothing goes to waste. Tap a piece to see it from every side, find your size, add it to your basket and pay for everything at once.</p>
         <div class="grid">
           <div class="product" id="p-oversized-hoodie" data-id="oversized-hoodie"><a class="img" href="store/product.html?p=oversized-hoodie"><img src="store/oversized-hoodie.jpg" alt="Oversized hoodie"></a><div class="body">
             <span class="fit">Relaxed fit · heavyweight</span><h3><a href="store/product.html?p=oversized-hoodie">Oversized Hoodie</a></h3>
@@ -237,7 +278,7 @@
       </div>
     </section>
 
-    <section id="men">
+    <section id="men" class="tabpanel">
       <div class="wrap">
         <p class="label">Sportswear · Men</p>
         <h2>Train in it.</h2>
@@ -275,7 +316,7 @@
       </div>
     </section>
 
-    <section id="women">
+    <section id="women" class="tabpanel">
       <div class="wrap">
         <p class="label">Sportswear · Women</p>
         <h2>Made to move.</h2>
@@ -354,6 +395,11 @@
           <tr><td><b>Tee</b></td><td>100% organic ring-spun cotton (GOTS)</td><td>180 g/m²</td><td>Regular</td></tr>
           <tr><td><b>Compression Tee</b></td><td>88% recycled polyester, 12% elastane</td><td>230 g/m² · UPF 50+</td><td>Tight, second skin</td></tr>
           <tr><td><b>Baggy Gym Sweatpants</b></td><td>93% polyester, 7% elastane</td><td>240 g/m² · stretch</td><td>Wide leg, relaxed, elastic waist</td></tr>
+          <tr><td><b>Long sleeve compression (men &amp; women)</b></td><td>84% polyester, 16% elastane</td><td>230 g/m² · quick-drying</td><td>Tight, second skin</td></tr>
+          <tr><td><b>Performance Tank</b></td><td>93% polyester, 7% elastane</td><td>240 g/m² · stretch</td><td>Relaxed</td></tr>
+          <tr><td><b>Cotton Tank · Heavyweight Long Sleeve</b></td><td>100% cotton</td><td>142 g/m² · heavyweight</td><td>Loose · relaxed</td></tr>
+          <tr><td><b>Crop tops, fitted tank, sports bra, biker shorts</b></td><td>84% polyester, 16% elastane</td><td>230 g/m²</td><td>Fitted, body-hugging</td></tr>
+          <tr><td><b>Leggings with Pockets</b></td><td>74% recycled polyester, 26% elastane</td><td>250 g/m² · mild compression</td><td>High waist, snug</td></tr>
         </table>
       </div>
     </section>
@@ -362,11 +408,25 @@
       <div class="wrap">
         <p class="label">Size guide</p>
         <h2>Find your size: XS to XL.</h2>
-        <p class="intro">By your height, weight and chest or waist, in feet &amp; inches and metres &amp; cm.</p>
+        <p class="intro">Type your height and weight once, in cm &amp; kg or feet &amp; pounds. We work out your size for every piece in the store.</p>
+        <div class="finder" id="finder">
+          <div class="row">
+            <span class="units" role="group" aria-label="Units"><button type="button" data-u="metric" class="on">cm · kg</button><button type="button" data-u="us">ft · lb</button></span>
+            <label class="cm">Height (cm)<input type="number" id="fH" inputmode="numeric" placeholder="178" min="120" max="230"></label>
+            <label class="cm">Weight (kg)<input type="number" id="fW" inputmode="decimal" placeholder="75" min="30" max="200"></label>
+            <label class="ft">Height (ft)<input type="number" id="fFt" inputmode="numeric" placeholder="5" min="4" max="7"></label>
+            <label class="ft">(in)<input type="number" id="fIn" inputmode="numeric" placeholder="10" min="0" max="11"></label>
+            <label class="ft">Weight (lb)<input type="number" id="fLb" inputmode="numeric" placeholder="165" min="66" max="450"></label>
+          </div>
+          <p class="hint" id="fHint">Your sizes show up here as soon as you fill in both. Tap a piece to open it.</p>
+          <div class="fits" id="fits"></div>
+        </div>
+        <details class="charts"><summary>See the size charts</summary>
         <div class="guides">
           <img src="store/size-guide-tops.png" alt="Size guide tops: XS 1.55-1.65 m (5'1&quot;-5'5&quot;), S 1.63-1.73 m, M 1.70-1.80 m, L 1.78-1.85 m, XL 1.83-1.93 m">
           <img src="store/size-guide-pants.png" alt="Size guide baggy sweatpants: waist XS 66-71 cm, S 71-76 cm, M 76-84 cm, L 84-91 cm, XL 91-102 cm">
         </div>
+        </details>
       </div>
     </section>
 
@@ -440,6 +500,66 @@
       if (s.open) document.getElementById("dropBadge").textContent = "DROP 001 · OUT NOW";
       if (s.open && s.test) document.getElementById("testNote").style.display = "block";
     }).catch(function () { /* store server not reachable: the cards still open the product pages */ });
+
+    // Tabs: Collection / Men / Women. The address (#men, #women) picks the tab, so links and the back button work.
+    var TABS = ["collection", "men", "women"], tabs = document.querySelectorAll(".tabs a");
+    function show(t, scroll) {
+      if (TABS.indexOf(t) === -1) return false;
+      TABS.forEach(function (x) { document.getElementById(x).hidden = x !== t; });
+      [].forEach.call(tabs, function (a) { a.classList.toggle("on", a.dataset.tab === t); a.setAttribute("aria-selected", a.dataset.tab === t); });
+      if (scroll) document.getElementById(t).scrollIntoView({ behavior: "smooth" });
+      return true;
+    }
+    [].forEach.call(tabs, function (a) {
+      a.onclick = function (e) { e.preventDefault(); history.replaceState(null, "", "#" + a.dataset.tab); show(a.dataset.tab, true); };
+    });
+    [].forEach.call(document.querySelectorAll('a[href="#collection"], a[href="#men"], a[href="#women"]'), function (a) {
+      if (a.closest(".tabs")) return;
+      a.addEventListener("click", function (e) { e.preventDefault(); var t = a.getAttribute("href").slice(1); history.replaceState(null, "", "#" + t); show(t, true); });
+    });
+    function fromHash() { var t = location.hash.slice(1); if (show(t, false)) setTimeout(function () { document.getElementById(t).scrollIntoView(); }, 0); }
+    if (!show(location.hash.slice(1), false)) show("collection", false); else fromHash();
+    window.addEventListener("hashchange", fromHash);
+
+    // Size finder: height + weight once -> the size for every piece (same rules as "Find my size" on each piece)
+    // Saved in the same place as on the product pages, so every piece you open already knows your size.
+    var fd = document.getElementById("finder"), unit = "metric", BODY = "exvale-body-v1";
+    var F = { hCm: "fH", wKg: "fW", hFt: "fFt", hIn: "fIn", wLb: "fLb" };
+    try {
+      var saved = JSON.parse(localStorage.getItem(BODY) || "null");
+      if (saved) { unit = saved.u === "us" ? "us" : "metric"; Object.keys(F).forEach(function (k) { if (saved[k]) document.getElementById(F[k]).value = saved[k]; }); }
+    } catch (e) {}
+    function setUnit(u) {
+      unit = u; fd.classList.toggle("us", u === "us");
+      [].forEach.call(fd.querySelectorAll(".units button"), function (b) { b.classList.toggle("on", b.dataset.u === u); });
+      calc();
+    }
+    var GROUPS = [["collection", "Collection"], ["men", "Men"], ["women", "Women"]];
+    function calc() {
+      var v = function (id) { return parseFloat(document.getElementById(id).value); }, hIn, wLb;
+      if (unit === "metric") { hIn = v("fH") / 2.54; wLb = v("fW") / 0.4536; }
+      else { hIn = v("fFt") * 12 + (v("fIn") || 0); wLb = v("fLb"); }
+      var out = document.getElementById("fits"), hint = document.getElementById("fHint");
+      if (!(hIn > 48 && hIn < 90) || !(wLb > 66 && wLb < 450)) {
+        out.innerHTML = ""; hint.textContent = "Your sizes show up here as soon as you fill in both. Tap a piece to open it."; return;
+      }
+      hint.textContent = "Your size per piece. Tap one to open it: your size is already picked there.";
+      try { var o = { u: unit }; Object.keys(F).forEach(function (k) { o[k] = document.getElementById(F[k]).value; }); localStorage.setItem(BODY, JSON.stringify(o)); } catch (e) {}
+      out.innerHTML = GROUPS.map(function (g) {
+        var cards = document.querySelectorAll("#" + g[0] + " .product[data-id]"), rows = [];
+        [].forEach.call(cards, function (c) {
+          var id = c.dataset.id, p = S.PRODUCTS[id];
+          if (!p || p.one) return;
+          var r = S.findSize(id, hIn, wLb);
+          if (!r) return;
+          rows.push('<a href="store/product.html?p=' + id + '" title="' + S.esc(r.why) + '"><span>' + S.esc(p.name) + '<small>' + S.esc(p.fit) + '</small></span><b>' + r.size + '</b></a>');
+        });
+        return rows.length ? '<div><h3>' + g[1] + '</h3>' + rows.join("") + '</div>' : "";
+      }).join("");
+    }
+    [].forEach.call(fd.querySelectorAll(".units button"), function (b) { b.onclick = function () { setUnit(b.dataset.u); }; });
+    [].forEach.call(fd.querySelectorAll("input"), function (i) { i.addEventListener("input", calc); });
+    setUnit(unit);
 
     // Drop list: double opt-in, the box is never ticked for you
     var f = document.getElementById("dropForm"), msg = document.getElementById("dropMsg"), btn = document.getElementById("dropBtn");
