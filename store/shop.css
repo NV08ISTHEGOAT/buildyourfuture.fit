@@ -30,6 +30,7 @@ button, input, select { font: inherit; color: inherit; }
 /* product page */
 .pp { display: grid; grid-template-columns: 1.08fr 1fr; gap: 40px; align-items: start; padding-bottom: 60px; }
 @media (max-width: 900px) { .pp { grid-template-columns: 1fr; gap: 22px; } }
+.pp > * { min-width: 0; }  /* the row of small photos scrolls instead of making the page wider than the phone */
 .gallery { position: sticky; top: 92px; }
 @media (max-width: 900px) { .gallery { position: static; } }
 .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 20px; border: 1px solid var(--line); background: #fff; aspect-ratio: 1 / 1; }

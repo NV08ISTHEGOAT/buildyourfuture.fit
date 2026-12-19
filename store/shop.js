@@ -160,6 +160,15 @@
       tip: "Loose fit: take your normal size.",
       lean: 0
     },
+    // Head wear: sizes go by head size (head, in cm), no height/weight size finder.
+    "skull-cap": {
+      name: "Gym Skull Cap", price: 2500, kind: "head", fit: "Close fit · double layer", sizes: ["S", "M", "L"],
+      head: { S: [53, 56], M: [56, 59], L: [59, 62] },
+      cover: "skull-cap.jpg", views: ["On a man · front", "On a woman · front", "From the side", "With long hair", "On a woman · 2", "Front", "Front · angle", "Back", "From above"], noConcept: true,
+      spec: "All black, close-fitting stretch cap without a cuff. 93% polyester, 7% elastane, 240 g/m², double-layered and soft. Logo on the front. Wash at 30 °C. Made to order in Europe.",
+      tip: "Measure around your head, above your ears and across your eyebrows. Between two sizes? Take the bigger one.",
+      lean: 1
+    },
     // One-size pieces: size "ONE", no size finder. one = what shows instead of a size.
     "gym-bag": {
       name: "Gym Bag", price: 7500, kind: "bag", fit: "30 litres · water-resistant", sizes: ["ONE"], one: "30 L",
@@ -191,7 +200,11 @@
   function ft(inches) { return Math.floor(inches / 12) + "'" + (inches % 12) + '"'; }
 
   // "170–180 cm · 5'7"–5'11"" etc. (null for one-size pieces)
-  function stats(size, kind) {
+  function stats(size, kind, head) {
+    if (head) {
+      var h = head[size];
+      return h ? { aroundName: "Head", around: h[0] + "–" + h[1] + " cm", aroundIn: (h[0] / 2.54).toFixed(1) + "–" + (h[1] / 2.54).toFixed(1) + " in" } : null;
+    }
     var c = CHART[size];
     if (!c) return null;
     var around = kind === "pants" ? c.waist : c.chest;
@@ -217,7 +230,7 @@
   }
   function findSize(id, hIn, wLb) {
     var p = PRODUCTS[id];
-    if (!p || !(hIn > 48 && hIn < 90) || !(wLb > 66 && wLb < 450)) return null;
+    if (!p || p.head || !(hIn > 48 && hIn < 90) || !(wLb > 66 && wLb < 450)) return null;
     var hi = nearest(p, hIn, "h"), wi = nearest(p, wLb, "w"), i = Math.max(hi, wi);
     var size = p.sizes[i], c = CHART[size], last = p.sizes.length - 1, why;
     if (hi === wi) why = "Your height and weight both point to " + size + ".";

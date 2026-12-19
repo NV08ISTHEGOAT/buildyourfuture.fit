@@ -139,6 +139,11 @@
       }
     }
 
+    if (p.head) {                                  // head wear: sizes by head size, no height/weight finder
+      $("finder").style.display = "none";
+      document.querySelector("#sizeBlock h2 a").style.display = "none";
+    }
+
     // ---- photos: swipe on phones, arrows + thumbnails on computers
     var shots = S.photos(id), slides = $("slides"), thumbs = $("thumbs");
     shots.forEach(function (ph, i) {
@@ -174,16 +179,16 @@
       var box = $("sizes");
       box.innerHTML = "";
       p.sizes.forEach(function (s) {
-        var st = S.stats(s, p.kind);
+        var st = S.stats(s, p.kind, p.head);
         var n = S.left(id, s), lt = S.leftText(id, s), out = n !== null && n <= 0;
         var b = document.createElement("button");
         b.type = "button"; b.className = "size" + (s === size ? " sel" : "") + (s === rec ? " rec" : "") + (out ? " out" : "");
         b.setAttribute("role", "radio"); b.setAttribute("aria-checked", s === size ? "true" : "false");
         b.innerHTML = (lt ? '<span class="left' + (!out && n <= 2 ? " low" : "") + '">' + S.esc(lt) + "</span>" : "") +
           '<span class="letter">' + s + (s === rec ? '<span class="tagrec">YOU</span>' : "") + "</span>" +
-          '<span class="st"><i>Height</i>' + st.height + "<small>" + st.heightFt + "</small></span>" +
-          '<span class="st"><i>Weight</i>' + st.weight + "<small>" + st.weightLb + "</small></span>" +
-          '<span class="st"><i>' + st.aroundName + "</i>" + st.around + "<small>" + st.aroundIn + "</small></span>";
+          (p.head ? "" : '<span class="st"><i>Height</i>' + st.height + "<small>" + st.heightFt + "</small></span>" +
+          '<span class="st"><i>Weight</i>' + st.weight + "<small>" + st.weightLb + "</small></span>") +
+          '<span class="st"' + (p.head ? ' style="grid-column:2/-1"' : "") + '><i>' + st.aroundName + "</i>" + st.around + "<small>" + st.aroundIn + "</small></span>";
         b.onclick = function () { pick(s); };
         box.appendChild(b);
       });
@@ -203,7 +208,7 @@
     }
     [].forEach.call(document.querySelectorAll(".units button"), function (b) { b.onclick = function () { setUnit(b.dataset.u); }; });
     function find(silent) {
-      if (p.one) return;
+      if (p.one || p.head) return;
       var hIn, wLb;
       if (unit === "metric") {
         hIn = parseFloat($("hCm").value) / 2.54; wLb = parseFloat($("wKg").value) / 0.4536;
