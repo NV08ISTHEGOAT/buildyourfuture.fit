@@ -63,8 +63,8 @@
     },
     "compression-tee": {
       name: "Compression Tee", price: 4900, kind: "top", fit: "Compression fit", sizes: ["XS", "S", "M", "L", "XL"],
-      cover: "compression-tee.jpg", views: VIEWS.slice(0, 4),
-      spec: "88% recycled polyester, 12% elastane, 230 g/m². Stretchy, sweat-wicking, UPF 50+. Short sleeves.",
+      cover: "compression-tee.jpg", views: ["On a man · front", "On a man · left", "On a man · right", "On a man · back", "Front", "Back", "Cube on the back of the neck"], noConcept: true,
+      spec: "88% recycled polyester, 12% elastane, 230 g/m². Stretchy, sweat-wicking, UPF 50+. Short sleeves. The cube on the chest and small on the back of the neck.",
       tip: "Tight like a second skin. Between two sizes or very muscular? Size up.",
       lean: 1
     },
@@ -164,8 +164,8 @@
     "skull-cap": {
       name: "Gym Skull Cap", price: 2500, kind: "head", fit: "Close fit · double layer", sizes: ["S", "M", "L"],
       head: { S: [53, 56], M: [56, 59], L: [59, 62] },
-      cover: "skull-cap.jpg", views: ["On a man · front", "On a woman · front", "From the side", "With long hair", "On a woman · 2", "Front", "Front · angle", "Back", "From above"], noConcept: true,
-      spec: "All black, close-fitting stretch cap without a cuff. 93% polyester, 7% elastane, 240 g/m², double-layered and soft. Logo on the front. Wash at 30 °C. Made to order in Europe.",
+      cover: "skull-cap.jpg", views: ["On a man · front", "On a man · left", "On a man · right", "On a man · back", "Front", "Front · angle", "Back", "From above"], noConcept: true,
+      spec: "All black, close-fitting stretch cap without a cuff. 93% polyester, 7% elastane, 240 g/m², double-layered and soft. Build Your Future along the bottom edge. Wash at 30 °C. Made to order in Europe.",
       tip: "Measure around your head, above your ears and across your eyebrows. Between two sizes? Take the bigger one.",
       lean: 1
     },
@@ -189,6 +189,52 @@
       tip: "", lean: 0
     }
   };
+
+  // ---------------------------------------------------------------- colours
+  // Every colour is its own product ("tee--red"): own photos, stock and print files. They show up once the shop server sells them.
+  var COLORS = { black: { name: "Black", dot: "#0b0b0d" }, blue: { name: "Light blue", dot: "#A8CDEB", logo: "black", seam: "white" },
+                 red: { name: "Dark red", dot: "#6E1420", logo: "white", seam: "black" }, white: { name: "White", dot: "#FFFFFF", logo: "black", seam: "white" } };
+  // piece -> colour -> what its photos show. Made by tools/brand/make_colors.py + the photos of the print company.
+  var IN_COLOR = {
+    "baggy-sweatpants": { blue: {"views": ["Front", "Back"]}, red: {"views": ["Front", "Back"]}, white: {"views": ["Front", "Back"]} },
+    "biker-shorts": { blue: {"views": ["Left side", "Front", "Right side", "Close-up", "Back", "Left back"]}, red: {"views": ["Left side", "Front", "Right side", "Close-up", "Back", "Left back"]}, white: {"views": ["Left side", "Front", "Right side", "Close-up", "Back", "Left back"]} },
+    "compression-tee": { blue: {"views": ["On a man · front", "On a man · left", "On a man · right", "On a man · back", "Front", "Back", "Cube on the back of the neck"]}, red: {"views": ["On a man · front", "On a man · left", "On a man · right", "On a man · back", "Front", "Back", "Cube on the back of the neck"]}, white: {"views": ["On a man · front", "On a man · left", "On a man · right", "On a man · back", "Front", "Back", "Cube on the back of the neck"]} },
+    "cropped-racerback-tank": { white: {"views": ["Front", "Back"]} },
+    "fitted-crop-top": { blue: {"views": ["On a woman · front", "On a woman · left", "On a woman · right", "On a woman · back"]}, red: {"views": ["On a woman · front", "On a woman · left", "On a woman · right", "On a woman · back"]}, white: {"views": ["On a woman · front", "On a woman · left", "On a woman · right", "On a woman · back"]} },
+    "gym-bag": { blue: {"views": ["Front", "From the side", "Other side", "From above", "Back"]}, red: {"views": ["Front", "From the side", "Other side", "From above", "Back"]}, white: {"views": ["Front", "From the side", "Other side", "From above", "Back"]} },
+    "heavyweight-tee": { white: {"views": ["Front", "Back", "Flat · front", "Left"], "sizes": ["S", "M", "L", "XL"]} },
+    "hoodie": { blue: {"views": ["Front", "Back", "Left", "Right"]}, red: {"views": ["Front", "Back", "Left", "Right"]}, white: {"views": ["Front", "Back", "Left", "Right"]} },
+    "long-sleeve-compression": { blue: {"views": ["On a man · front", "On a man · back", "On a man · left", "On a man · right"]}, red: {"views": ["On a man · front", "On a man · back", "On a man · left", "On a man · right"]}, white: {"views": ["On a man · front", "On a man · back", "On a man · left", "On a man · right"]} },
+    "long-sleeve-crop-top": { blue: {"views": ["On a woman · front", "On a woman · close", "On a woman · back", "On a woman · side", "Logo close-up", "Front", "Back"]}, red: {"views": ["On a woman · front", "On a woman · close", "On a woman · back", "On a woman · side", "Logo close-up", "Front", "Back"]}, white: {"views": ["On a woman · front", "On a woman · close", "On a woman · back", "On a woman · side", "Logo close-up", "Front", "Back"]} },
+    "oversized-hoodie": { white: {"views": ["Front", "Back", "Left", "Right"]} },
+    "performance-tank": { blue: {"views": ["On a man · front", "On a man · left", "On a man · right", "On a man · back"]}, red: {"views": ["On a man · front", "On a man · left", "On a man · right", "On a man · back"]}, white: {"views": ["On a man · front", "On a man · left", "On a man · right", "On a man · back"]} },
+    "pocket-leggings": { blue: {"views": ["Right side", "Right back", "Left side", "Left back", "Logo on the pocket", "Phone pocket", "Front", "Back"]}, red: {"views": ["Right side", "Right back", "Left side", "Left back", "Logo on the pocket", "Phone pocket", "Front", "Back"]}, white: {"views": ["Right side", "Right back", "Left side", "Left back", "Logo on the pocket", "Phone pocket", "Front", "Back"]} },
+    "skull-cap": { blue: {"views": ["On a man · front", "On a man · left", "On a man · right", "On a man · back", "Front", "Front · angle", "Back", "From above"]}, red: {"views": ["On a man · front", "On a man · left", "On a man · right", "On a man · back", "Front", "Front · angle", "Back", "From above"]}, white: {"views": ["On a man · front", "On a man · left", "On a man · right", "On a man · back", "Front", "Front · angle", "Back", "From above"]} },
+    "sports-bra": { blue: {"views": ["Front", "Front · close", "Back", "Back · close"]}, red: {"views": ["Front", "Front · close", "Back", "Back · close"]}, white: {"views": ["Front", "Front · close", "Back", "Back · close"]} },
+    "tee": { red: {"views": ["Front", "Back", "Left", "Right"], "sizes": ["S", "M", "L", "XL"]}, white: {"views": ["Front", "Back", "Left", "Right"]} },
+    "women-fitted-tank": { blue: {"views": ["On a woman · front", "On a woman · left", "On a woman · right", "On a woman · back"]}, red: {"views": ["On a woman · front", "On a woman · left", "On a woman · right", "On a woman · back"]}, white: {"views": ["On a woman · front", "On a woman · left", "On a woman · right", "On a woman · back"]} },
+    "women-long-sleeve-compression": { blue: {"views": ["On a woman · front", "On a woman · back", "On a woman · left", "On a woman · right"]}, red: {"views": ["On a woman · front", "On a woman · back", "On a woman · left", "On a woman · right"]}, white: {"views": ["On a woman · front", "On a woman · back", "On a woman · left", "On a woman · right"]} }
+  };
+  Object.keys(IN_COLOR).forEach(function (id) {
+    var base = PRODUCTS[id];
+    Object.keys(IN_COLOR[id]).forEach(function (c) {
+      var v = {}, k, color = COLORS[c];
+      for (k in base) v[k] = base[k];
+      v.name = base.name + " · " + color.name; v.base = id; v.color = c; v.live = false;
+      v.views = IN_COLOR[id][c].views; v.sizes = IN_COLOR[id][c].sizes || base.sizes;
+      v.cover = "products/" + id + "--" + c + "/1.jpg"; v.noConcept = true;
+      v.spec = color.name + " with a " + color.logo + " logo. " + base.spec.replace(/^(All black(, | )?|Black )/i, "").replace(/faded black/i, "faded white").replace(/black (flatlock )?seams/i, color.seam + " $1seams").replace(/^./, function (x) { return x.toUpperCase(); });
+      PRODUCTS[id + "--" + c] = v;
+    });
+  });
+  // The colours you can buy of a piece, black first: [{ id, name, dot }]. Empty when there's only black.
+  function colors(id) {
+    var base = (PRODUCTS[id] || {}).base || id, out = [{ id: base, name: "Black", dot: COLORS.black.dot }];
+    Object.keys(IN_COLOR[base] || {}).forEach(function (c) {
+      if (PRODUCTS[base + "--" + c].live) out.push({ id: base + "--" + c, name: COLORS[c].name, dot: COLORS[c].dot });
+    });
+    return out.length > 1 ? out : [];
+  }
 
   // ---------------------------------------------------------------- helpers
   function euro(c) { return "€" + (c % 100 ? (c / 100).toFixed(2) : String(c / 100)); }
@@ -326,7 +372,7 @@
     if (!statusPromise) statusPromise = call("/v1/shop/status").then(function (s) {
       (s.products || []).forEach(function (p) {          // the server's prices and sizes win
         if (PRODUCTS[p.id]) {
-          PRODUCTS[p.id].price = p.price; PRODUCTS[p.id].sizes = p.sizes;
+          PRODUCTS[p.id].price = p.price; PRODUCTS[p.id].sizes = p.sizes; PRODUCTS[p.id].live = true;
           if (p.left) { PRODUCTS[p.id].left = p.left; PRODUCTS[p.id].total = p.total || {}; }
         }
       });
@@ -352,7 +398,7 @@
   window.Shop = {
     API: API, PRODUCTS: PRODUCTS, CHART: CHART, MAX_PIECES: MAX_PIECES, MAX_EACH: MAX_EACH,
     shipping: function () { return SHIPPING; },
-    euro: euro, esc: esc, stats: stats, sizeText: sizeText, findSize: findSize, photos: photos, cover: function (id) { return BASE + PRODUCTS[id].cover; },
+    euro: euro, esc: esc, stats: stats, sizeText: sizeText, findSize: findSize, photos: photos, colors: colors, cover: function (id) { return BASE + PRODUCTS[id].cover; },
     load: load, add: add, setQty: setQty, clear: clear, pieces: pieces, badge: badge,
     left: left, leftText: leftText, inBasket: inBasket, restock: function () { return RESTOCK; }, countdown: countdown,
     notifyMe: function (email, id, size) { return call("/v1/shop/notify", { email: email, product: id, size: size }); },

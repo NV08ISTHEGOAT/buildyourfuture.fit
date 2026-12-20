@@ -49,6 +49,7 @@
         <h1 id="name"></h1>
         <div class="price"><span id="price"></span><small>shipping included</small></div>
         <p class="spec" id="spec"></p>
+        <div class="colors" id="colors" style="display:none" role="group" aria-label="Colour"></div>
 
         <div class="block finder" id="finder">
           <h2>Find my size <span class="units" role="group" aria-label="Units"><button type="button" data-u="metric" class="on">cm · kg</button><button type="button" data-u="us">ft · lb</button></span></h2>
@@ -142,6 +143,16 @@
     if (p.head) {                                  // head wear: sizes by head size, no height/weight finder
       $("finder").style.display = "none";
       document.querySelector("#sizeBlock h2 a").style.display = "none";
+    }
+
+    // ---- colours: each one is its own page, so its photos, sizes and stock are right
+    function drawColors() {
+      var list = S.colors(id), box = $("colors");
+      box.style.display = list.length ? "" : "none";
+      box.innerHTML = list.map(function (c) {
+        return '<a href="product.html?p=' + encodeURIComponent(c.id) + '" title="' + S.esc(c.name) + '" aria-label="' + S.esc(c.name) + '"' +
+          (c.id === id ? ' class="on" aria-current="true"' : "") + ' style="background:' + c.dot + '"></a>';
+      }).join("") + (list.length ? "<span>" + S.esc((list.filter(function (c) { return c.id === id; })[0] || list[0]).name) + "</span>" : "");
     }
 
     // ---- photos: swipe on phones, arrows + thumbnails on computers
@@ -309,7 +320,7 @@
 
     drawSizes();
     S.status().then(function (s) {
-      showPrice(); drawSizes(); drawStock();
+      showPrice(); drawColors(); drawSizes(); drawStock();
       if (!s.open) { $("add").textContent = "Coming soon"; return; }
       open = true;
       if (s.test) $("testNote").style.display = "block";

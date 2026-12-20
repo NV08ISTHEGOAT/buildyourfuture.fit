@@ -59,6 +59,10 @@ h1 { font-size: clamp(30px, 4.2vw, 42px); line-height: 1.08; font-weight: 900; m
 .block h2 { font-size: 17px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .block h2 a { font-size: 14px; font-weight: 600; color: var(--accent); }
 
+.colors { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 18px; }
+.colors a { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.colors a.on { outline: 2px solid var(--accent); outline-offset: 3px; }
+.colors span { color: var(--muted); font-size: 14px; font-weight: 600; margin-left: 4px; }
 .sizes { display: grid; gap: 8px; }
 .size { display: grid; grid-template-columns: 54px 1fr 1fr 1fr; align-items: center; gap: 10px; width: 100%; text-align: left; background: var(--card2); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; cursor: pointer; transition: border-color .15s, background .15s; }
 .size:hover { border-color: #4a5468; }
