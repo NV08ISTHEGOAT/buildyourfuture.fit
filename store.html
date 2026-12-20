@@ -136,6 +136,7 @@
     .tabs a.on { background: var(--grad); color: #fff; }
     @media (max-width: 480px) { .tabs { width: 100%; } .tabs a { flex: 1; text-align: center; padding: 10px 4px; font-size: 15px; } }
     .tabpanel[hidden] { display: none; }
+    #collection { padding-bottom: 0; }
     .tabpanel { scroll-margin-top: 150px; }
     @media (max-width: 640px) { .tabpanel { scroll-margin-top: 136px; } }
 
@@ -225,7 +226,15 @@
       <div class="wrap">
         <p class="label">The collection</p>
         <h2>The essentials. Built to last.</h2>
-        <p class="intro">Hoodies, tees, compression and baggy sweatpants for everyone. Every piece is printed when you order it, so nothing goes to waste. Tap a piece to see it from every side, find your size, add it to your basket and pay for everything at once.</p>
+        <p class="intro">Everything we make, for men, women and the gym. Every piece is printed when you order it, so nothing goes to waste. Tap a piece to see it from every side, find your size, add it to your basket and pay for everything at once.</p>
+      </div>
+    </section>
+
+    <section id="men" class="tabpanel">
+      <div class="wrap">
+        <p class="label">Men</p>
+        <h2>Train in it.</h2>
+        <p class="intro">Hoodies, tees, compression, tanks and baggy gym sweatpants. All black.</p>
         <div class="grid">
           <div class="product" id="p-oversized-hoodie" data-id="oversized-hoodie"><a class="img" href="store/product.html?p=oversized-hoodie"><img src="store/oversized-hoodie.jpg" alt="Oversized hoodie"></a><div class="body">
             <span class="fit">Relaxed fit · heavyweight</span><h3><a href="store/product.html?p=oversized-hoodie">Oversized Hoodie</a></h3>
@@ -269,16 +278,6 @@
             <div class="sizes" aria-label="Sizes"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span></div>
             <a class="buy live" href="store/product.html?p=baggy-sweatpants">Choose your size</a>
             </div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="men" class="tabpanel">
-      <div class="wrap">
-        <p class="label">Sportswear · Men</p>
-        <h2>Train in it.</h2>
-        <p class="intro">Long sleeve compression, a heavyweight long sleeve and two loose tanks. All black, logo on the chest.</p>
-        <div class="grid">
           <div class="product" id="p-long-sleeve-compression" data-id="long-sleeve-compression"><a class="img" href="store/product.html?p=long-sleeve-compression"><img src="store/long-sleeve-compression.jpg" alt="Long Sleeve Compression Shirt"></a><div class="body">
             <span class="fit">Compression fit · long sleeves</span><h3><a href="store/product.html?p=long-sleeve-compression">Long Sleeve Compression Shirt</a></h3>
             <p class="spec">84% polyester, 16% elastane, 230 g/m². Tight second-skin fit, stretchy and quick-drying, black flatlock seams. Logo on the chest.</p>
@@ -313,7 +312,7 @@
 
     <section id="women" class="tabpanel">
       <div class="wrap">
-        <p class="label">Sportswear · Women</p>
+        <p class="label">Women</p>
         <h2>Made to move.</h2>
         <p class="intro">Compression tops, crop tops, a sports bra, leggings with pockets and biker shorts. All black, logo on the chest or hip.</p>
         <div class="grid">
@@ -528,11 +527,11 @@
       if (s.open && s.test) document.getElementById("testNote").style.display = "block";
     }).catch(function () { /* store server not reachable: the cards still open the product pages */ });
 
-    // Tabs: Collection / Men / Women. The address (#men, #women) picks the tab, so links and the back button work.
+    // Tabs: Collection = every piece (all sections under each other), Men, Women, Gym. The address (#men, #women) picks the tab, so links and the back button work.
     var TABS = ["collection", "men", "women", "gym"], tabs = document.querySelectorAll(".tabs a");
     function show(t, scroll) {
       if (TABS.indexOf(t) === -1) return false;
-      TABS.forEach(function (x) { document.getElementById(x).hidden = x !== t; });
+      TABS.forEach(function (x) { document.getElementById(x).hidden = t !== "collection" && x !== t; });
       [].forEach.call(tabs, function (a) { a.classList.toggle("on", a.dataset.tab === t); a.setAttribute("aria-selected", a.dataset.tab === t); });
       if (scroll) document.getElementById(t).scrollIntoView({ behavior: "smooth" });
       return true;
@@ -561,7 +560,7 @@
       [].forEach.call(fd.querySelectorAll(".units button"), function (b) { b.classList.toggle("on", b.dataset.u === u); });
       calc();
     }
-    var GROUPS = [["collection", "Collection"], ["men", "Men"], ["women", "Women"]];
+    var GROUPS = [["men", "Men"], ["women", "Women"]];
     function calc() {
       var v = function (id) { return parseFloat(document.getElementById(id).value); }, hIn, wLb;
       if (unit === "metric") { hIn = v("fH") / 2.54; wLb = v("fW") / 0.4536; }
