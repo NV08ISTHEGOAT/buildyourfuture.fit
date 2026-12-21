@@ -1,5 +1,17 @@
 Build Your Future Installer - SHA-256 checksums
 
-7a71cf24f77f7dbb842ae9795c2e9adb6c0ce88f3d030eb563685fd28bd6e356  BuildYourFutureInstaller.exe (the download: one file, the signing engine is inside it)
-94664749fbbceb9a16bf89583f473dafb9b35c8d058a9d8665dc963b3453c6fc  engine/plumesign.exe (Impactor v2.7.3, same file as github.com/claration/impactor/releases/tag/v2.7.3; the installer puts it in %LOCALAPPDATA%\BuildYourFutureInstaller\engine the first time it starts)
-8cf9c0990f0641e13a08f96ca422033fd54dca548450fc7ab43ec0ae6da83b5a  BuildYourFutureInstaller.zip (the older zip download: the same one-file installer + a README, in a folder)
+5dfa50ada1767540e3a924bdd6c71ec4c0e6a200b65a2cb540a0b786806aec7a  BuildYourFutureInstaller.exe (the download: one file, the signing engine is inside it)
+d0f9993ddc5517e672b46eae6ec8f7685b40c8ed33c494313cda1e3c3be26a76  engine/plumesign.exe (the installer puts it in %LOCALAPPDATA%\BuildYourFutureInstaller\engine the first time it starts)
+0c6d9610fa6bae4f49c3504d1affe3ead203e243faf16941dd57a402fad68dcc  BuildYourFutureInstaller.zip (the older zip download: the same one-file installer + a README, in a folder)
+
+About engine/plumesign.exe (updated 2026-12-21)
+Since about 19 December 2026 Apple refuses sign-ins from tools that say they run on "macOS". The engine is the
+official Impactor v2.7.3 release (github.com/claration/impactor/releases/tag/v2.7.3, SHA-256
+94664749fbbceb9a16bf89583f473dafb9b35c8d058a9d8665dc963b3453c6fc) with only these text changes, each the same length as the original:
+- sign-in User-Agent: "akd/1.0 CFNetwork/978.0.7 Darwin/18.7.0" -> "akd/1.0 CFNetwork/3896.20 Darwin/27.2.0"
+- lookup identity: "<MacBookPro13,2> <macOS;13.1;22C65>" -> "<Mac14,12> <Mac OS X;27.2.1;26B131>"
+- device-identity server: "https://mac-ani.jkcoxson.com" -> "http://127.0.0.1:41873/p1234" (a helper inside the
+  installer, only reachable from your own PC, that answers with a "Mac OS X" identity and passes everything else
+  on to mac-ani.jkcoxson.com unchanged)
+- unused old server address: "https://ani.f1sh.me/" -> "http://127.0.0.1:87/"
+Your Apple ID and password still go only to Apple.

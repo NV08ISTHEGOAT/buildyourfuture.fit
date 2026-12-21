@@ -65,7 +65,7 @@
       <ul>
         <li>You type your Apple ID and password into the installer on your own computer. The password is passed straight to the signing engine and is never shown, written to a file or logged.</li>
         <li>The engine sends them only to Apple's servers (<code>gsa.apple.com</code> for the login and <code>developerservices2.apple.com</code> for the free certificate and device registration), over HTTPS.</li>
-        <li>To log in from a computer that isn't a Mac, Apple requires extra "device identity" data. The engine gets this from a public helper server used by open-source sideloading tools (<code>mac-ani.jkcoxson.com</code>). That server never receives your Apple ID or your password.</li>
+        <li>To log in from a computer that isn't a Mac, Apple requires extra "device identity" data. The engine gets this from a public helper server used by open-source sideloading tools (<code>mac-ani.jkcoxson.com</code>), through a small helper inside the installer that only your own PC can reach (<code>127.0.0.1</code>). Since December 2026 that helper tells Apple the computer is a current Mac ("Mac OS X"), because Apple now refuses the older answer. Neither ever receives your Apple ID or your password.</li>
         <li>After logging in, the engine keeps a login token on your PC in <code>%APPDATA%\PlumeImpactor</code> so you don't have to log in every week. Delete that folder to remove it.</li>
         <li>Nothing about your Apple ID is ever sent to Build Your Future, to exvale.club or to any other server.</li>
       </ul>
@@ -76,7 +76,7 @@
 
       <h2>Verifiable</h2>
       <ul>
-        <li>The signing engine is <code>plumesign</code> from the open-source <a href="https://github.com/claration/impactor" target="_blank" rel="noopener">Impactor</a> project (MIT license), included unchanged: it is the official v2.7.3 release file.</li>
+        <li>The signing engine is <code>plumesign</code> from the open-source <a href="https://github.com/claration/impactor" target="_blank" rel="noopener">Impactor</a> project (MIT license): it is the official v2.7.3 release file with a few short text changes (December 2026) so Apple accepts the sign-in again. Every change is listed with the checksums.</li>
         <li>Check your download against the <a href="installer-checksums.txt">SHA-256 checksums</a>.</li>
       </ul>
 
