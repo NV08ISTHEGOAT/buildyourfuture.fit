@@ -138,6 +138,10 @@
         $("made").textContent = "Made to order in the US: printed in 2 – 5 working days";
         $("delivery").textContent = "Delivery in about 15 – 20 days in total, tracking link by email";
       }
+      if (p.from === "CJ") {
+        $("made").textContent = "Ships from our partner warehouse, packed in 1 – 3 working days";
+        $("delivery").textContent = "Delivery in about 7 – 18 days, sent separately from clothes, tracking link by email";
+      }
     }
 
     if (p.head) {                                  // head wear: sizes by head size, no height/weight finder

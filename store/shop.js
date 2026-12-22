@@ -176,6 +176,12 @@
       spec: "All black gym bag, 30 litres. Sturdy water-resistant polyester (305 g/m²), padded handles, a shoulder strap, a pocket on the end and an inside pocket for your phone and keys. Logo on the front and on the end pocket. Made in Europe.",
       tip: "", lean: 0
     },
+    "lifting-hooks": {
+      name: "Lifting Hooks", price: 1900, kind: "gear", fit: "One size · adjustable strap", sizes: ["ONE"], one: "One size", from: "CJ",
+      cover: "lifting-hooks.jpg", views: ["Front", "Hook close-up", "Size", "Details"], noConcept: true,
+      spec: "Black lifting hooks with padded wrist wraps (7 mm padding), a 5 cm hook-and-loop strap and a rubber-coated steel hook. Made of nylon and SBR. For deadlifts, rows, shrugs and pull-ups when your grip is the weak link. Plain black, no logo.",
+      tip: "", lean: 0
+    },
     "steel-tumbler": {
       name: "Steel Tumbler", price: 3500, kind: "bottle", fit: "600 ml · metal straw", sizes: ["ONE"], one: "600 ml",
       cover: "steel-tumbler.jpg", views: ["On a person", "In your hand", "On the table", "Front", "Front · lid off", "Lying down", "Lid & straw", "Side", "Back"],
